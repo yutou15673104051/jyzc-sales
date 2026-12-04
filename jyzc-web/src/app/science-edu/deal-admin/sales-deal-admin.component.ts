@@ -30,6 +30,7 @@ export class SalesDealAdminComponent implements OnInit {
         {title: '楼盘', index: 'estateName', width: 140, className: 'text-center word-wrap'},
         {title: '成交日期', index: 'dealDate', width: 110, className: 'text-center word-wrap'},
         {title: '成交价', index: 'dealPrice', width: 100, className: 'text-center word-wrap'},
+        {title: '面积', index: 'areaSize', width: 90, className: 'text-center word-wrap'},
         {title: '业务模式', index: 'bizMode', width: 100, className: 'text-center word-wrap'},
         {title: '状态', index: 'status', width: 80, className: 'text-center word-wrap'}
     ];
@@ -120,6 +121,7 @@ export class SalesDealAdminComponent implements OnInit {
                 },
                 dealDate: {type: 'string', title: '成交日期', ui: half({widget: 'date', format: 'yyyy-MM-dd'})},
                 dealPrice: {type: 'string', title: '成交价', ui: half()},
+                areaSize: {type: 'string', title: '建筑面积', ui: half()},
                 bizMode: {
                     type: 'string',
                     title: '业务模式',

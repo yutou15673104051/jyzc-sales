@@ -38,6 +38,9 @@ public class SalesDealForm extends BaseForm implements Serializable {
     @ApiModelProperty(value = "成交价")
     private String dealPrice;
 
+    @ApiModelProperty(value = "建筑面积")
+    private String areaSize;
+
     @ApiModelProperty(value = "业务模式")
     private String bizMode;
 

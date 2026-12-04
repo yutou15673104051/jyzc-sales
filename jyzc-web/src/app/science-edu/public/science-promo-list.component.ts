@@ -99,12 +99,28 @@ export class SciencePromoListComponent implements OnInit, OnDestroy {
         }
     }
 
-    cover(item: SalesDeal): string {
-        return item.coverFile ? this.dealService.getReadAttachmentUrl(item.coverFile) : '';
+    countMode(mode: string): number {
+        return this.all.filter(item => item.bizMode === mode).length;
+    }
+
+    get totalWan(): string {
+        let sum = 0;
+        for (const item of this.all) {
+            const matched = /^([\d.]+)万$/.exec((item.dealPrice || '').trim());
+            if (!matched) {
+                return '';
+            }
+            sum += Number(matched[1]);
+        }
+        if (!this.all.length) {
+            return '';
+        }
+        const rounded = Math.round(sum * 10) / 10;
+        return `${rounded}万`;
     }
 
     summary(item: SalesDeal): string {
-        return [item.estateName, item.dealPrice].filter(text => !!text).join(' · ');
+        return [item.bizMode, item.dealDate ? this.dateText(item.dealDate) : ''].filter(text => !!text).join(' · ');
     }
 
     dateText(value?: string): string {

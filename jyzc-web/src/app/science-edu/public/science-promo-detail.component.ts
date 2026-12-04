@@ -47,10 +47,6 @@ export class SciencePromoDetailComponent implements OnInit, OnDestroy {
         }
     }
 
-    cover(): string {
-        return this.item?.coverFile ? this.dealService.getReadAttachmentUrl(this.item.coverFile) : '';
-    }
-
     dateText(value?: string): string {
         return (value || '').replace(/-/g, '.');
     }

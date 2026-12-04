@@ -15,6 +15,7 @@ export interface SalesDeal extends BaseForm {
     estateName?: string;
     dealDate?: string;
     dealPrice?: string;
+    areaSize?: string;
     bizMode?: string;
     title?: string;
     content?: string;

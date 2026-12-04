@@ -30,7 +30,7 @@
         <div class="home-lead">
             <div class="eyebrow">GUANGDONG · ZHUHAI</div>
             <h1>今天想看哪一块？</h1>
-            <p>人员、楼盘、已成交业务，或者先看常用知识</p>
+            <p>人员、楼盘、已成交业务，也可以先看公司业务和常用知识</p>
         </div>
 
         <div class="board-wrap">
@@ -99,13 +99,16 @@
                 </svg>
             </div>
         </div>
-        <button type="button" class="k-btn ghost home-knowledge" (click)="open(['knowledge'])">常用知识</button>
+        <div class="home-actions">
+            <button type="button" class="k-btn ghost" (click)="open(['company'])">公司业务</button>
+            <button type="button" class="k-btn ghost" (click)="open(['knowledge'])">常用知识</button>
+        </div>
     </div>
 
     <div class="home-foot">
         <div class="l" [class.is-live]="!!hotKey">
             <span class="pulse"></span>
-            <span *ngIf="!hotKey">点一块拼图，或打开常用知识</span>
+            <span *ngIf="!hotKey">点一块拼图，或打开公司业务、常用知识</span>
             <span *ngIf="hotKey"><b>{{hintLabel}}</b><span class="sep">·</span>{{hintTip}}<span class="sep">·</span>点击进入</span>
         </div>
     </div>

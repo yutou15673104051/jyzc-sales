@@ -1,16 +1,21 @@
 <section class="page" *ngIf="item">
     <science-edu-head title="成交详情" backLabel="返回列表" (back)="back()"></science-edu-head>
     <article class="article">
-        <div class="a-cover" *ngIf="cover()"><img [src]="cover()" [alt]="item.title"></div>
+        <div class="a-facts">
+            <div><span>成交价</span><strong>{{item.dealPrice || '未记录'}}</strong></div>
+            <div><span>面积</span><strong>{{item.areaSize || '未记录'}}</strong></div>
+            <div><span>方式</span><strong>{{item.bizMode || '未记录'}}</strong></div>
+        </div>
         <div class="a-head">
             <div class="a-tags">
                 <span class="chip" *ngIf="item.bizMode">{{item.bizMode}}</span>
             </div>
-            <h1>{{item.title}}</h1>
+            <h1>{{item.estateName || item.title}}</h1>
             <div class="a-meta">
                 <time *ngIf="item.dealDate">{{dateText(item.dealDate)}}</time>
                 <ng-container *ngIf="item.estateName"><span class="dot"></span><span>{{item.estateName}}</span></ng-container>
                 <ng-container *ngIf="item.dealPrice"><span class="dot"></span><span>{{item.dealPrice}}</span></ng-container>
+                <ng-container *ngIf="item.areaSize"><span class="dot"></span><span>{{item.areaSize}}</span></ng-container>
             </div>
         </div>
         <div class="a-body">

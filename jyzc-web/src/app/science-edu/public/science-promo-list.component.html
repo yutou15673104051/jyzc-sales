@@ -29,18 +29,25 @@
                 <button type="button" class="k-btn ghost" (click)="reset()">重置</button>
             </div>
         </div>
+        <div class="deal-stats" *ngIf="!loading && all.length">
+            <div><b>{{all.length}}</b><span>笔成交</span></div>
+            <div><b>{{countMode('代卖')}}</b><span>代卖</span></div>
+            <div><b>{{countMode('收购')}}</b><span>收购</span></div>
+            <div *ngIf="totalWan"><b>{{totalWan}}</b><span>成交价合计</span></div>
+        </div>
         <div class="list-meta">
             <span>共 <b>{{filtered.length}}</b> 条内容 · 每页 {{pageSize}} 条</span>
             <span *ngIf="filtered.length">第 {{page}} / {{pageCount}} 页</span>
         </div>
         <div class="card-grid" *ngIf="!loading && filtered.length">
             <button type="button" class="p-card" *ngFor="let item of pageRows" (click)="open(item)">
-                <div class="p-cover">
-                    <img *ngIf="cover(item)" [src]="cover(item)" [alt]="item.title">
+                <div class="p-cover fact">
+                    <strong>{{item.dealPrice || '成交'}}</strong>
+                    <em>{{item.areaSize || '面积未记录'}}</em>
                     <span class="chip" *ngIf="item.bizMode">{{item.bizMode}}</span>
                 </div>
                 <div class="p-body">
-                    <h3>{{item.title}}</h3>
+                    <h3>{{item.estateName || item.title}}</h3>
                     <p>{{summary(item)}}</p>
                     <div class="p-foot">
                         <time>{{dateText(item.dealDate)}}</time>

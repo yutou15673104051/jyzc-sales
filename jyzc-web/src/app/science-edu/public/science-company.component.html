@@ -1,0 +1,59 @@
+<section class="page">
+    <science-edu-head title="公司业务" backLabel="返回首页" (back)="home()"></science-edu-head>
+    <div class="wrap">
+        <div class="page-lead">
+            <div class="eyebrow">COMPANY</div>
+            <h1>公司业务</h1>
+            <p>处置方案、合作渠道、税费和二手房交易流程，按展板上的文字整理</p>
+            <div class="rule"></div>
+        </div>
+        <div class="empty" *ngIf="!loading && failed">
+            <h3>还没有读到公司业务</h3>
+            <p>请确认后台已经用最新代码启动，再刷新这个页面。</p>
+        </div>
+        <section class="co-block" *ngFor="let group of groups">
+            <h2>{{group.category}}</h2>
+            <p class="co-lead" *ngIf="group.lead">{{group.lead}}</p>
+
+            <article class="co-intro" *ngIf="group.category === '公司定位' && group.items.length">
+                <div>
+                    <div class="eyebrow">{{group.items[0].highlight}}</div>
+                    <h3>{{group.items[0].title}}</h3>
+                    <p>{{group.items[0].content}}</p>
+                </div>
+            </article>
+
+            <div class="co-plans" *ngIf="group.category === '处置方案'">
+                <article *ngFor="let item of group.items">
+                    <div class="co-rate">{{item.highlight}}</div>
+                    <h3>{{item.title}}</h3>
+                    <p>{{item.content}}</p>
+                </article>
+            </div>
+
+            <div class="co-chips" *ngIf="group.category === '线下渠道' || group.category === '线上渠道'">
+                <span *ngFor="let item of group.items">{{item.title}}</span>
+            </div>
+
+            <div class="co-rules" *ngIf="group.category === '契税' || group.category === '个税与费用'">
+                <article *ngFor="let item of group.items">
+                    <strong>{{item.highlight}}</strong>
+                    <div>
+                        <h3>{{item.title}}</h3>
+                        <p>{{item.content}}</p>
+                    </div>
+                </article>
+            </div>
+
+            <ol class="co-steps" *ngIf="group.category === '交易流程'">
+                <li *ngFor="let item of group.items">
+                    <span>{{item.highlight}}</span>
+                    <div>
+                        <h3>{{item.title}}</h3>
+                        <p>{{item.content}}</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+    </div>
+</section>

@@ -13,6 +13,7 @@ import {ScienceExamComponent} from './science-exam.component';
 import {ScienceEduHeadComponent} from './science-edu-head.component';
 import {ScienceEduQrComponent} from './science-edu-qr.component';
 import {ScienceKnowledgeComponent} from './science-knowledge.component';
+import {ScienceCompanyComponent} from './science-company.component';
 
 const routes: Routes = [
     {
@@ -25,7 +26,8 @@ const routes: Routes = [
             {path: 'promo/:id', component: SciencePromoDetailComponent, data: {title: '宣传详情', back: 'promo', breadcrumb: '宣传详情'}},
             {path: 'species/:kind', component: ScienceSpeciesComponent, data: {back: 'home', breadcrumb: '科普'}},
             {path: 'exam', component: ScienceExamComponent, data: {title: '答题', back: 'home', breadcrumb: '答题'}},
-            {path: 'knowledge', component: ScienceKnowledgeComponent, data: {title: '常用知识', back: 'home', breadcrumb: '常用知识'}}
+            {path: 'knowledge', component: ScienceKnowledgeComponent, data: {title: '常用知识', back: 'home', breadcrumb: '常用知识'}},
+            {path: 'company', component: ScienceCompanyComponent, data: {title: '公司业务', back: 'home', breadcrumb: '公司业务'}}
         ]
     }
 ];
@@ -39,6 +41,7 @@ const routes: Routes = [
         ScienceSpeciesComponent,
         ScienceExamComponent,
         ScienceKnowledgeComponent,
+        ScienceCompanyComponent,
         ScienceEduHeadComponent,
         ScienceEduQrComponent
     ],

@@ -49,6 +49,9 @@ public class SalesDeal extends BaseEntity implements Serializable {
     @Column(typePrecis = 50, comment = "成交价")
     private String dealPrice;
 
+    @Column(typePrecis = 50, comment = "建筑面积")
+    private String areaSize;
+
     @Column(typePrecis = 20, comment = "业务模式：代卖/对赌保卖/收购")
     private String bizMode;
 
