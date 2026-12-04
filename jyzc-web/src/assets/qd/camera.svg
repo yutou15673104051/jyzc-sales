@@ -1,0 +1,34 @@
+<svg id="摄像" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .camera-cls-1 {
+        fill: #235;
+        opacity: 0.2;
+      }
+
+      .camera-cls-2, .camera-cls-4 {
+        fill: #fff;
+        fill-rule: evenodd;
+      }
+
+      .camera-cls-2 {
+        filter: url(#filter);
+      }
+
+      .camera-cls-3 {
+        fill: #d98900;
+      }
+    </style>
+    <filter id="filter" x="1041" y="727" width="41" height="51" filterUnits="userSpaceOnUse">
+      <feOffset result="offset" in="SourceAlpha"/>
+      <feGaussianBlur result="blur" stdDeviation="2"/>
+      <feFlood result="flood" flood-color="#000296" flood-opacity="0.2"/>
+      <feComposite result="composite" operator="in" in2="blur"/>
+      <feBlend result="blend" in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <ellipse  class="camera-cls-1" cx="23.5" cy="44" rx="12" ry="2.5"/>
+  <path  class="camera-cls-2" d="M1061,730a17,17,0,0,1,6.02,32.9c-1.87.708-3.9,11.1-6.02,11.1s-4.16-10.391-6.04-11.105A17,17,0,0,1,1061,730Z" transform="translate(-1037.5 -728.5)"/>
+  <circle  class="camera-cls-3" cx="23.5" cy="18.5" r="14"/>
+  <path  class="camera-cls-4" d="M1067.85,749.591L1068,749l-2-1-3.91,1.563-0.38-.222a1.472,1.472,0,0,1-1.21.659,1.485,1.485,0,0,1-1.35-2.135l-5.12-2.957L1058,739l11.45,7.826ZM1056,748v1h2.05a2.5,2.5,0,0,0,2.45,2H1056a1,1,0,0,1-1,1h-1v-5h1A1,1,0,0,1,1056,748Zm5,3h-0.5a2.569,2.569,0,0,0,.5-0.05V751Zm7-.879-2.12,2.122-2.12-2.122L1066,749Z" transform="translate(-1037.5 -728.5)"/>
+</svg>

@@ -1,0 +1,64 @@
+<section class="page">
+    <science-edu-head title="宣传" backLabel="返回首页" (back)="home()"></science-edu-head>
+    <div class="wrap">
+        <div class="page-lead">
+            <div class="eyebrow">CLOSED DEALS</div>
+            <h1>已成交业务</h1>
+            <p>公司已经做成的每一笔业务，按标题、楼盘或成交日期查找</p>
+            <div class="rule"></div>
+        </div>
+        <div class="searchbar">
+            <label class="field grow">
+                <span class="se-ico search"></span>
+                <input type="search" [(ngModel)]="keyword" (ngModelChange)="onKeyword()" placeholder="输入标题关键词搜索" aria-label="标题关键词">
+            </label>
+            <label class="field date">
+                <span class="se-ico calendar"></span>
+                <nz-range-picker
+                    [(ngModel)]="dateRange"
+                    nzFormat="yyyy-MM-dd"
+                    nzSeparator="至"
+                    [nzPlaceHolder]="['开始日期', '结束日期']"
+                    (ngModelChange)="onDate()">
+                </nz-range-picker>
+            </label>
+            <div class="acts">
+                <button type="button" class="k-btn primary" (click)="search()">
+                    <span class="se-ico search"></span>搜索
+                </button>
+                <button type="button" class="k-btn ghost" (click)="reset()">重置</button>
+            </div>
+        </div>
+        <div class="list-meta">
+            <span>共 <b>{{filtered.length}}</b> 条内容 · 每页 {{pageSize}} 条</span>
+            <span *ngIf="filtered.length">第 {{page}} / {{pageCount}} 页</span>
+        </div>
+        <div class="card-grid" *ngIf="!loading && filtered.length">
+            <button type="button" class="p-card" *ngFor="let item of pageRows" (click)="open(item)">
+                <div class="p-cover">
+                    <img *ngIf="cover(item)" [src]="cover(item)" [alt]="item.title">
+                    <span class="chip" *ngIf="item.bizMode">{{item.bizMode}}</span>
+                </div>
+                <div class="p-body">
+                    <h3>{{item.title}}</h3>
+                    <p>{{summary(item)}}</p>
+                    <div class="p-foot">
+                        <time>{{dateText(item.dealDate)}}</time>
+                        <span class="more">查看 <span class="se-ico arrow"></span></span>
+                    </div>
+                </div>
+            </button>
+        </div>
+        <div class="empty" *ngIf="!loading && !filtered.length">
+            <img src="assets/science-edu/icons/illustration-empty.svg" alt="">
+            <h3>没有找到相关内容</h3>
+            <p>试试换一个关键词，或者清除时间范围后再看看。</p>
+            <button type="button" class="k-btn ghost" (click)="reset()">清除筛选条件</button>
+        </div>
+        <nav class="pager" *ngIf="pageCount > 1" aria-label="分页">
+            <button type="button" (click)="go(page - 1)" [disabled]="page === 1">上一页</button>
+            <button type="button" *ngFor="let n of pageNumbers" (click)="go(n)" [attr.aria-current]="n === page ? 'true' : null">{{n}}</button>
+            <button type="button" (click)="go(page + 1)" [disabled]="page === pageCount">下一页</button>
+        </nav>
+    </div>
+</section>

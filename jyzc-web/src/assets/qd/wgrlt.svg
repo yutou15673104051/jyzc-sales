@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <defs>
+        <style>
+            .wgrlt-cls-1 {
+                fill: currentColor;
+                fill-rule: evenodd;
+            }
+        </style>
+    </defs>
+    <path id="矩形_910_拷贝_6" data-name="矩形 910 拷贝 6" class="wgrlt-cls-1"
+          d="M1727,212v6h-24V194h24v12h0v6h0Zm-1,0h-5v-6h5V195h-11v5h-6v-5h-5v11h5v6h-5v5h11v-5h6v5h5v-5Zm-11-12h6v6h-6v-6Z"
+          transform="translate(-1703 -194)"/>
+</svg>

@@ -1,0 +1,125 @@
+:host {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+.main-first-menu2 {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+}
+.main-first-menu2.ant-menu.ant-menu-dark .ant-menu-item-selected {
+  background-color: transparent;
+  background: url('src/assets/imgs/menu-bg-selected.png') 100% 100% no-repeat;
+}
+.main-first-menu2.ant-menu.ant-menu-dark .ant-menu-item-selected .menu-name {
+  color: #E3EAF3;
+}
+.main-first-menu2.ant-menu-dark.ant-menu-horizontal > .ant-menu-item:hover {
+  background-color: transparent;
+  background: url('src/assets/imgs/menu-bg-selected.png') 100% 100% no-repeat;
+}
+.main-first-menu2.ant-menu-dark.ant-menu-horizontal > .ant-menu-item:hover .menu-name {
+  color: #E3EAF3;
+}
+.main-first-menu2 .ant-menu-item {
+  top: 0;
+  margin-top: 0;
+  padding: 0 5px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -10px;
+  width: 150px;
+  background: url('src/assets/imgs/menu-bg.png') no-repeat center center;
+}
+.main-first-menu2.ant-menu-horizontal.ant-menu .ant-menu-item {
+  line-height: 30px;
+}
+.main-first-menu2 .menu-name {
+  color: #A3BADC;
+  font-size: 17px;
+  font-family: 'YouSheBiaoTiHei';
+  cursor: pointer;
+  letter-spacing: 1px;
+  font-style: italic;
+}
+.main-first-menu2 .drop-lb {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1px;
+  height: 20px;
+  margin: 0 10px;
+}
+.main-first-menu2 .dropDownIcon {
+  cursor: pointer;
+  color: #fff;
+  display: inline-block;
+  padding: 1px 15px;
+}
+.main-first-menu2 .ant-dropdown-menu {
+  outline: none;
+  position: relative;
+  top: 1px;
+  right: -10px;
+  width: 190px;
+}
+.main-first-menu2 .secondMenu {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 7px !important;
+}
+.main-first-menu2 .secondMenuSelect {
+  border-bottom: 2px solid #fff !important;
+  color: #fff !important;
+  outline: none !important;
+}
+.main-first-menu2 :focus {
+  outline: 0;
+}
+.main-first-menu2 .ant-layout-header {
+  line-height: none !important;
+}
+.main-first-menu2 .ant-badge-count {
+  box-shadow: 0 0 0 1px #f5a0a0;
+  font-size: 12px;
+}
+.main-first-menu2 a.msg-icon {
+  display: block;
+  width: 25px;
+  height: 22px;
+}
+.main-first-menu2 a.check-info {
+  position: absolute;
+  top: 16px;
+  right: 42px;
+}
+.main-first-menu2 .back-btn {
+  font-size: 16px;
+  color: #ffffff;
+  cursor: pointer;
+  margin: 0 15px;
+}
+.userDrop {
+  display: flex;
+  color: #5fd4ff;
+  align-items: center;
+  position: absolute;
+  right: 16px;
+}
+.user {
+  display: inline-block;
+  margin-right: 5px;
+  background: url("user.png");
+  background-size: cover;
+  width: 16px;
+  height: 16px;
+}
+.box {
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+  flex-direction: column;
+  line-height: normal;
+}

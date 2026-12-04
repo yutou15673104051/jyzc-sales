@@ -1,0 +1,13 @@
+<header class="pubhead">
+    <button type="button" class="brand" (click)="home()">
+        <img src="assets/science-edu/icons/logo.svg" alt="">
+        <span class="brand-txt"><strong>江域资产</strong><span>销售学习</span></span>
+    </button>
+    <div class="title" *ngIf="title">{{title}}</div>
+    <div class="spacer"></div>
+    <ng-content></ng-content>
+    <button type="button" class="back-btn" (click)="back.emit()" [attr.aria-label]="backLabel">
+        <span class="se-ico back"></span>
+        <span class="back-label">{{backLabel}}</span>
+    </button>
+</header>

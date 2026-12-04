@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD SQL Map Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <settings>
+        <!-- 全局映射器启用缓存 -->
+        <setting name="cacheEnabled" value="false" />
+        <setting name="useGeneratedKeys" value="false" />
+        <setting name="defaultExecutorType" value="REUSE" />
+        <setting name="autoMappingBehavior" value="FULL" />
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <setting name="jdbcTypeForNull" value="VARCHAR"/>
+    </settings>
+
+    <typeAliases>
+        <typeAlias type="com.sbwork.systemConfig.typeHandler.BooleanTypeHandler" alias="charBooleanTypeHandler"/>
+        <typeAlias type="com.sbwork.systemConfig.typeHandler.ClobTypeHandler" alias="clobTypeHandler"/>
+        <package name="com.sbwork.**.entity"/>
+    </typeAliases>
+
+    <typeHandlers>
+        <typeHandler jdbcType="CLOB" javaType="java.lang.String" handler="com.sbwork.systemConfig.typeHandler.ClobTypeHandler"/>
+        <typeHandler javaType="java.lang.Boolean" jdbcType="CHAR" handler="com.sbwork.systemConfig.typeHandler.BooleanTypeHandler"/>
+        <typeHandler javaType="_boolean" jdbcType="CHAR" handler="com.sbwork.systemConfig.typeHandler.BooleanTypeHandler"/>
+        <typeHandler javaType="java.lang.Boolean" jdbcType="VARCHAR" handler="com.sbwork.systemConfig.typeHandler.BooleanTypeHandler"/>
+        <typeHandler javaType="_boolean" jdbcType="VARCHAR" handler="com.sbwork.systemConfig.typeHandler.BooleanTypeHandler"/>
+    </typeHandlers>
+
+    <plugins>
+        <plugin interceptor="com.sbwork.systemConfig.plugin.PagerInterceptor"/>
+        <plugin interceptor="com.sbwork.systemConfig.plugin.CacheInterceptor"/>
+    </plugins>
+</configuration>

@@ -1,0 +1,38 @@
+{
+    // 使用 IntelliSense 了解相关属性。
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "后台 JyzcApplication (dev)",
+            "request": "launch",
+            "mainClass": "com.sbwork.jyzc.JyzcApplication",
+            "projectName": "jyzc",
+            "cwd": "${workspaceFolder}/jyzc-backend",
+            "args": "--spring.profiles.active=dev",
+            "vmArgs": "-Dfile.encoding=UTF-8 -Duser.timezone=GMT+8",
+            "console": "integratedTerminal",
+            "shortenCommandLine": "jar"
+        },
+        {
+            "type": "java",
+            "name": "启动后台 JyzcApplication (prod)",
+            "request": "launch",
+            "mainClass": "com.sbwork.jyzc.JyzcApplication",
+            "projectName": "jyzc",
+            "cwd": "${workspaceFolder}/jyzc-backend",
+            "args": "--spring.profiles.active=prod",
+            "vmArgs": "-Dfile.encoding=UTF-8 -Duser.timezone=GMT+8",
+            "console": "integratedTerminal",
+            "shortenCommandLine": "jar"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        }
+    ]
+}

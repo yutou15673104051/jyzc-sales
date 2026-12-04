@@ -1,0 +1,605 @@
+{
+    "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+    "version": 1,
+    "newProjectRoot": "projects",
+    "projects": {
+        "web": {
+            "root": "",
+            "sourceRoot": "src",
+            "projectType": "application",
+            "prefix": "",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "style": "less",
+                    "skipTests": true
+                },
+                "@schematics/angular:class": {
+                    "skipTests": true
+                },
+                "@schematics/angular:directive": {
+                    "skipTests": true
+                },
+                "@schematics/angular:guard": {
+                    "skipTests": true
+                },
+                "@schematics/angular:pipe": {
+                    "skipTests": true
+                },
+                "@schematics/angular:service": {
+                    "skipTests": true
+                }
+
+            },
+            "architect": {
+                "build": {
+                    "builder": "@angular-builders/custom-webpack:browser",
+                    "options": {
+                        "outputPath": "dist",
+                        "index": "src/index.html",
+                        "main": "src/main.ts",
+                        "polyfills": "src/polyfills.ts",
+                        "tsConfig": "tsconfig.app.json",
+                        "inlineStyleLanguage": "less",
+                        "assets": [
+                            "src/favicon.ico",
+                            "src/assets",
+                            "src/manager",
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@ant-design/icons-angular/src/inline-svg/",
+                                "output": "/assets/"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/base/assets/inline-svg/",
+                                "output": "/assets/base"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/ou/assets/inline-svg/",
+                                "output": "/assets/ou"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/rm/assets/inline-svg/",
+                                "output": "/assets/rm"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/sys/assets/inline-svg/",
+                                "output": "/assets/sys"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/dr/assets/inline-svg/",
+                                "output": "/assets/dr"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/main/assets/",
+                                "output": "/assets"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/dc/assets/inline-svg/",
+                                "output": "/assets/dc"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/common-map/assets/",
+                                "output": "/assets/"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/up/assets/",
+                                "output": "/assets"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "node_modules/ng2-pdfjs-viewer/pdfjs",
+                                "output": "/assets/pdfjs"
+                            }
+                        ],
+                        "styles": [
+                            "node_modules/viewerjs/dist/viewer.css",
+                            "src/assets/Cesium/Widgets/widgets.css",
+                            {
+                                "input": "node_modules/ol/ol.css",
+                                "bundleName": "ol",
+                                "inject": true
+                            },
+                            {
+                                "input": "src/styles.less",
+                                "bundleName": "styles",
+                                "inject": true
+                            },
+                            {
+                                "input": "src/theme.less",
+                                "bundleName": "theme",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/diagram-js.css",
+                                "bundleName": "diagram-js",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-font/css/bpmn.css",
+                                "bundleName": "bpmn-font",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-font/css/bpmn-codes.css",
+                                "bundleName": "bpmn-codes",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-font/css/bpmn-embedded.css",
+                                "bundleName": "bpmn-embedded",
+                                "inject": true
+                            },
+
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-js.css",
+                                "bundleName": "bpmn-js",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/@bpmn-io/properties-panel/dist/assets/properties-panel.css",
+                                "bundleName": "properties-panel",
+                                "inject": true
+                            }
+                        ],
+                        "stylePreprocessorOptions": {
+                            "includePaths": [
+                                "src/",
+                                "node_modules/"
+                            ]
+                        },
+                        "scripts": [
+                            "node_modules/ajv/dist/ajv.min.js",
+                            "src/assets/jessibuca/jessibuca.js",
+                            "src/assets/Cesium/Cesium.js"
+                        ],
+                        "customWebpackConfig": {
+                            "path": "./extra-webpack.config.js",
+                            "mergeStrategies": {
+                                "loaders": "append"
+                            }
+                        },
+                        "allowedCommonJsDependencies": [
+                            "qrcode",
+                            "html2canvas",
+                            "sm-crypto",
+                            "extend",
+                            "geojson-equality",
+                            "turf-jsts",
+                            "density-clustering",
+                            "skmeans",
+                            "rbush",
+                            "concaveman",
+                            "polygon-clipping",
+                            "object-assign",
+                            "polygon-clipping",
+                            "geojson-rbush",
+                            "earcut",
+                            "xml-utils/find-tags-by-name.js",
+                            "xml-utils/get-attribute.js",
+                            "lru-cache",
+                            "web-worker",
+                            "deep-equal",
+                            "dompurify",
+                            "protobufjs/dist/minimal/protobuf.js",
+                            "mersenne-twister",
+                            "urijs",
+                            "bitmap-sdf",
+                            "grapheme-splitter",
+                            "nosleep.js",
+                            "ajv",
+                            "ajv-formats",
+                            "pbf"
+                        ]
+                    },
+                    "configurations": {
+                        "production": {
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.prod.ts"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "4mb",
+                                    "maximumError": "20mb"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "30kb",
+                                    "maximumError": "60kb"
+                                }
+                            ]
+                        },
+                        "development": {
+                            "buildOptimizer": false,
+                            "optimization": false,
+                            "vendorChunk": true,
+                            "extractLicenses": false,
+                            "sourceMap": true,
+                            "namedChunks": true
+                        },
+                        "defaultConfiguration": "production"
+                    }
+                },
+                "serve": {
+                    "builder": "@angular-builders/custom-webpack:dev-server",
+                    "options": {
+                        "proxyConfig": "proxy.conf.js"
+                    },
+                    "configurations": {
+                        "production": {
+                            "browserTarget": "web:build:production"
+                        },
+                        "development": {
+                            "browserTarget": "web:build:development"
+                        }
+                    },
+                    "defaultConfiguration": "development"
+                },
+                "extract-i18n": {
+                    "builder": "@angular-devkit/build-angular:extract-i18n",
+                    "options": {
+                        "browserTarget": "web:build"
+                    }
+                },
+                "test": {
+                    "builder": "@angular-devkit/build-angular:karma",
+                    "options": {
+                        "main": "src/test.ts",
+                        "polyfills": "src/polyfills.ts",
+                        "tsConfig": "tsconfig.spec.json",
+                        "karmaConfig": "karma.conf.js",
+                        "inlineStyleLanguage": "less",
+                        "styles": [
+                            "./node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
+                            "src/styles.less"
+                        ],
+                        "scripts": [],
+                        "assets": [
+                            "src/favicon.ico",
+                            "src/assets"
+                        ]
+                    }
+                },
+                "lint": {
+                    "builder": "@angular-devkit/build-angular:tslint",
+                    "options": {
+                        "tsConfig": [
+                            "tsconfig.public.json",
+                            "tsconfig.spec.json",
+                            "e2e/tsconfig.json"
+                        ],
+                        "exclude": [
+                            "**/node_modules/**"
+                        ]
+                    }
+                },
+                "e2e": {
+                    "builder": "@angular-devkit/build-angular:protractor",
+                    "options": {
+                        "protractorConfig": "e2e/protractor.conf.js",
+                        "devServerTarget": "web:serve"
+                    },
+                    "configurations": {
+                        "production": {
+                            "devServerTarget": "web:serve:production"
+                        }
+                    }
+                }
+            }
+        },
+        "public": {
+            "root": "",
+            "sourceRoot": "src",
+            "projectType": "application",
+            "prefix": "",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "style": "less",
+                    "skipTests": true
+                },
+                "@schematics/angular:class": {
+                    "skipTests": true
+                },
+                "@schematics/angular:directive": {
+                    "skipTests": true
+                },
+                "@schematics/angular:guard": {
+                    "skipTests": true
+                },
+                "@schematics/angular:pipe": {
+                    "skipTests": true
+                },
+                "@schematics/angular:service": {
+                    "skipTests": true
+                }
+
+            },
+            "architect": {
+                "build": {
+                    "builder": "@angular-builders/custom-webpack:browser",
+                    "options": {
+                        "outputPath": "public",
+                        "index": "src/index.html",
+                        "main": "src/public.ts",
+                        "polyfills": "src/polyfills.ts",
+                        "tsConfig": "tsconfig.public.json",
+                        "inlineStyleLanguage": "less",
+                        "assets": [
+                            "src/favicon.ico",
+                            "src/assets",
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@ant-design/icons-angular/src/inline-svg/",
+                                "output": "/assets/"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/base/assets/inline-svg/",
+                                "output": "/assets/base"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/ou/assets/inline-svg/",
+                                "output": "/assets/ou"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/rm/assets/inline-svg/",
+                                "output": "/assets/rm"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/sys/assets/inline-svg/",
+                                "output": "/assets/sys"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/dr/assets/inline-svg/",
+                                "output": "/assets/dr"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/main/assets/",
+                                "output": "/assets"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/dc/assets/inline-svg/",
+                                "output": "/assets/dc"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/common-map/assets/",
+                                "output": "/assets/"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "./node_modules/@hy/up/assets/",
+                                "output": "/assets"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "node_modules/ng2-pdfjs-viewer/pdfjs",
+                                "output": "/assets/pdfjs"
+                            }
+                        ],
+                        "styles": [
+                            "node_modules/viewerjs/dist/viewer.css",
+                            {
+                                "input": "node_modules/ol/ol.css",
+                                "bundleName": "ol",
+                                "inject": true
+                            },
+                            {
+                                "input": "src/styles.less",
+                                "bundleName": "styles",
+                                "inject": true
+                            },
+                            {
+                                "input": "src/theme.less",
+                                "bundleName": "theme",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/diagram-js.css",
+                                "bundleName": "diagram-js",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-font/css/bpmn.css",
+                                "bundleName": "bpmn-font",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-font/css/bpmn-codes.css",
+                                "bundleName": "bpmn-codes",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-font/css/bpmn-embedded.css",
+                                "bundleName": "bpmn-embedded",
+                                "inject": true
+                            },
+
+                            {
+                                "input": "node_modules/bpmn-js/dist/assets/bpmn-js.css",
+                                "bundleName": "bpmn-js",
+                                "inject": true
+                            },
+                            {
+                                "input": "node_modules/@bpmn-io/properties-panel/dist/assets/properties-panel.css",
+                                "bundleName": "properties-panel",
+                                "inject": true
+                            }
+                        ],
+                        "stylePreprocessorOptions": {
+                            "includePaths": [
+                                "src/",
+                                "node_modules/"
+                            ]
+                        },
+                        "scripts": [
+                            "node_modules/ajv/dist/ajv.min.js"
+                        ],
+                        "customWebpackConfig": {
+                            "path": "./extra-webpack.config.js",
+                            "mergeStrategies": {
+                                "loaders": "append"
+                            }
+                        },
+                        "allowedCommonJsDependencies": [
+                            "qrcode",
+                            "html2canvas",
+                            "sm-crypto",
+                            "extend",
+                            "geojson-equality",
+                            "turf-jsts",
+                            "density-clustering",
+                            "skmeans",
+                            "rbush",
+                            "concaveman",
+                            "polygon-clipping",
+                            "object-assign",
+                            "polygon-clipping",
+                            "geojson-rbush",
+                            "earcut",
+                            "xml-utils/find-tags-by-name.js",
+                            "xml-utils/get-attribute.js",
+                            "lru-cache",
+                            "web-worker",
+                            "deep-equal",
+                            "dompurify",
+                            "protobufjs/dist/minimal/protobuf.js",
+                            "mersenne-twister",
+                            "urijs",
+                            "bitmap-sdf",
+                            "grapheme-splitter",
+                            "nosleep.js",
+                            "ajv",
+                            "ajv-formats",
+                            "pbf"
+                        ]
+                    },
+                    "configurations": {
+                        "production": {
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.public.ts"
+                                },
+                                {
+                                    "replace": "node_modules/bpmn-js/lib/draw/TextRenderer.js",
+                                    "with": "src/app/diagram/provider/draw/TextRenderer.js"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "4mb",
+                                    "maximumError": "20mb"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "6kb",
+                                    "maximumError": "10kb"
+                                }
+                            ]
+                        },
+                        "development": {
+                            "buildOptimizer": false,
+                            "optimization": false,
+                            "vendorChunk": true,
+                            "extractLicenses": false,
+                            "sourceMap": true,
+                            "namedChunks": true
+                        },
+                        "defaultConfiguration": "production"
+                    }
+                },
+                "serve": {
+                    "builder": "@angular-builders/custom-webpack:dev-server",
+                    "options": {
+                        "browserTarget": "public:build"
+                    },
+                    "configurations": {
+                        "production": {
+                            "browserTarget": "public:build:production"
+                        },
+                        "development": {
+                            "browserTarget": "public:build:development"
+                        }
+                    },
+                    "defaultConfiguration": "development"
+                },
+                "extract-i18n": {
+                    "builder": "@angular-devkit/build-angular:extract-i18n",
+                    "options": {
+                        "browserTarget": "public:build"
+                    }
+                },
+                "test": {
+                    "builder": "@angular-devkit/build-angular:karma",
+                    "options": {
+                        "main": "src/test.ts",
+                        "polyfills": "src/polyfills.ts",
+                        "tsConfig": "tsconfig.spec.json",
+                        "karmaConfig": "karma.conf.js",
+                        "inlineStyleLanguage": "less",
+                        "styles": [
+                            "./node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
+                            "src/styles.less"
+                        ],
+                        "scripts": [],
+                        "assets": [
+                            "src/favicon.ico",
+                            "src/assets"
+                        ]
+                    }
+                },
+                "lint": {
+                    "builder": "@angular-devkit/build-angular:tslint",
+                    "options": {
+                        "tsConfig": [
+                            "tsconfig.app.json",
+                            "tsconfig.spec.json",
+                            "e2e/tsconfig.json"
+                        ],
+                        "exclude": [
+                            "**/node_modules/**"
+                        ]
+                    }
+                },
+                "e2e": {
+                    "builder": "@angular-devkit/build-angular:protractor",
+                    "options": {
+                        "protractorConfig": "e2e/protractor.conf.js",
+                        "devServerTarget": "public:serve"
+                    },
+                    "configurations": {
+                        "production": {
+                            "devServerTarget": "public:serve:production"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "defaultProject": "web",
+    "cli": {
+      "analytics": "2d908a1b-4a57-43a2-9f46-69093c4cebf8"
+    }
+}

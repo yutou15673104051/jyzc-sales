@@ -1,0 +1,112 @@
+
+
+stages:
+  - vue_build
+  - dockerize
+  - deploy
+
+variables:
+  #前端
+  NODE_VERSION: "16.20.2-pnpm"
+  DOCKER_IMAGE_FR: "192.168.5.103.sslip.io/obt/${CI_PROJECT_NAME}"  # Harbor 仓库地址
+  HARBOR_URL: "192.168.5.103.sslip.io"                        # Harbor 域名
+  DIST_DIR: "dist"                                     # 构建输出目录
+  INSECURE_REGISTRY: "true"                            # 全局标志使用不安全连接
+  TZ: "Asia/Shanghai"
+
+
+vue_build:
+  stage: vue_build
+  image: registry.cn-hangzhou.aliyuncs.com/nickilchen/node:${NODE_VERSION}-alpine-tz
+  variables:
+    TZ: "Asia/Shanghai"
+  before_script:
+    - ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+    - echo "Asia/Shanghai" > /etc/timezone
+    - export TZ="Asia/Shanghai"
+  script:
+    - pnpm install --registry=http://192.168.5.113:30013/repository/npm-group/
+    - pnpm update @hy/* --no-save --registry=http://192.168.5.113:30013/repository/npm-group/
+    - npm run build
+    - export IMAGE_TAG_TXT=$(TZ="Asia/Shanghai" date +%Y%m%d-%H%M%S)-${CI_COMMIT_SHORT_SHA}
+    - echo "${IMAGE_TAG_TXT}" > ./${DIST_DIR}/version.txt
+  artifacts:
+    paths:
+      - ${DIST_DIR}/
+      - Dockerfile
+      - nginx.conf
+    expire_in: 1 week
+  tags:
+    - kubernetes
+  # except:
+  #   - master
+  # rules:
+  #   - if: $CI_COMMIT_BRANCH == 'dev1.0'
+
+# 构建 Docker 镜像并推送到 Harbor (忽略证书验证)
+build_with_kaniko:
+  stage: dockerize
+  image:
+    name: registry.cn-hangzhou.aliyuncs.com/nickilchen/executor:debug-mk-t
+    entrypoint: ["/bin/sh"]
+  variables:
+    DOCKER_CONFIG: "/kaniko/.docker"
+    TZ: "Asia/Shanghai"
+  script:
+    # 创建配置目录和文件
+    - export IMAGE_TAG=$(cat ./${DIST_DIR}/version.txt)
+    - |
+      cat <<EOF > /kaniko/.docker/config.json
+      {
+        "auths": {
+          "${HARBOR_URL}": {
+            "auth": "$(echo -n ${HARBOR_USER}:${HARBOR_PASSWORD} | base64 | tr -d '\n')"
+          }
+        }
+      }
+      EOF
+    
+    # 正确的构建命令格式（移除多余的反斜杠和空格）
+    - |
+      /kaniko/executor \
+        --context="${CI_PROJECT_DIR}" \
+        --dockerfile="${CI_PROJECT_DIR}/Dockerfile" \
+        --build-arg="DIST_DIR=${DIST_DIR}" \
+        --destination="${DOCKER_IMAGE_FR}:${IMAGE_TAG}" \
+        --skip-tls-verify \
+        --verbosity=debug
+  dependencies:
+    - vue_build
+  # except:
+  #   - master
+  # rules:
+  #   - if: $CI_COMMIT_BRANCH == 'dev1.0'
+upgrade-service-to-k3s:
+  stage: deploy
+  image:
+    name: registry.cn-hangzhou.aliyuncs.com/nickilchen/kubectl:latest
+  before_script:
+    - cp -f ${K3S_CONF} /.kube/config
+    - export IMAGE_TAG=$(cat ./${DIST_DIR}/version.txt)
+    - echo "kubectl -n ${KUBE_NAMESPACE_P} set image deployment/ygyj-web2 ygyj-web2=${DOCKER_IMAGE_FR}:${IMAGE_TAG}"
+  script:
+    - kubectl config view --minify
+    
+    # 2. 验证命名空间
+    - kubectl get ns ${KUBE_NAMESPACE_P} --insecure-skip-tls-verify
+    
+    # 3. 部署
+    - kubectl --insecure-skip-tls-verify -n ${KUBE_NAMESPACE_P} set image deployment/ygyj-web2 ygyj-web2=${DOCKER_IMAGE_FR}:${IMAGE_TAG}
+    
+    # 4. 验证部署
+    - |
+      CURRENT_IMAGE=$(kubectl --insecure-skip-tls-verify -n ${KUBE_NAMESPACE_P} get deployment ygyj-web2 -o jsonpath='{.spec.template.spec.containers[?(@.name=="'"ygyj-web2"'")].image}')
+      echo "已部署镜像: $CURRENT_IMAGE"
+      if [ "$CURRENT_IMAGE" != "${DOCKER_IMAGE_FR}:${IMAGE_TAG}" ]; then
+        echo "错误: 部署的镜像不匹配"
+        echo "期望: ${DOCKER_IMAGE_FR}:${IMAGE_TAG}"
+        echo "实际: $CURRENT_IMAGE"
+        exit 1
+      fi
+  tags:
+    - kubernetes

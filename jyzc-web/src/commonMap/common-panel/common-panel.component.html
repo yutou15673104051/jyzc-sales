@@ -1,0 +1,37 @@
+<div class="dc-common-panel" [ngClass]="skin">
+    <div class="popup-header-line"></div>
+    <div class="popup-body-line"></div>
+    <div class="popup-header-out-box">
+        <div #popupHeader class="popup-header" [class.small]="size === 'small'">
+            <div *ngIf="showReturnButton" style="text-align: left; padding-left: 6px; ">
+                <span nz-icon nzType="left" nzTheme="outline" (click)="this.returnClick.emit()"></span>
+            </div>
+            <div class="popup-header-left">
+                <span *ngIf="title" [title]="title"> {{title}} </span>
+                <ng-container *ngIf="!title">
+                    <ng-content select="span.title-name"></ng-content>
+                </ng-container>
+            </div>
+            <div class="popup-header-right">
+                <ng-content select="custom-btn"></ng-content>
+                <div class="right-btn" *ngIf="showMin" (click)="showMax = true; showMin = false; showBody = false">
+                    <i nz-icon nzType="minus" nzTheme="outline"></i>
+                </div>
+                <div class="right-btn" *ngIf="showMax" (click)="showMax = false; showMin = true; showBody = true">
+                    <i nz-icon nzType="border" nzTheme="outline"></i>
+                </div>
+                <div class="right-btn" *ngIf="showClose" (click)="closeBtn()">
+                    <i nz-icon nzType="close" theme="outline"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="popup-body" [hidden]="!showBody"
+         [ngStyle]="bodyStyle"
+         [class.small]="size === 'small'">
+        <ng-content></ng-content>
+    </div>
+    <div *ngIf="showPopupFooter" class="popup-footer">
+        <ng-content select="div.rightBtn"></ng-content>
+    </div>
+</div>

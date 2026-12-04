@@ -1,0 +1,19 @@
+<svg id="_清除" data-name="‌清除" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .clear-cls-11 {
+        fill: #d81d3c;
+      }
+
+      .clear-cls-11, .clear-cls-21 {
+        fill-rule: evenodd;
+      }
+
+      .clear-cls-21 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <path id="矩形_3031_拷贝_3" data-name="矩形 3031 拷贝 3" class="clear-cls-11" d="M1837,762h14a2,2,0,0,1,2,2v11a2,2,0,0,1-2,2h-14a2,2,0,0,1-2-2V764A2,2,0,0,1,1837,762Zm7,20-2.99-4.986H1847Z" transform="translate(-1834 -762)"/>
+  <path id="矩形_3283" data-name="矩形 3283" class="clear-cls-21" d="M1847,774l-1-4h-2l1,4h-7l2-6h8l2,6h-3Zm-7-8h8a1,1,0,0,1,1,1h-10A1.72,1.72,0,0,1,1840,766Zm4-2a1,1,0,0,1,1,1v1h-2v-1A1,1,0,0,1,1844,764Z" transform="translate(-1834 -762)"/>
+</svg>

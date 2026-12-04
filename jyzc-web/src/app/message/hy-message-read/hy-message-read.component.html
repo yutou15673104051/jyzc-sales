@@ -1,0 +1,17 @@
+<base-grid
+    *ngIf="searchForm"
+    [name]="'消息通知'"
+    [keyField]="'userId'"
+    [nameField]="'userName'"
+    [usePage]="false"
+    [showSort]="false"
+    [showOperateDelete]="false"
+    [showOperateModify]="false"
+    [showDelete]="false"
+    [showAdd]="false"
+    [showModify]="false"
+    [showRefresh]="false"
+    [searchForm]="searchForm"
+    [customLoadMethod]="customLoadMethod.bind(this)"
+    [columns]="columns"
+></base-grid>

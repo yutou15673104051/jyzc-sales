@@ -1,0 +1,94 @@
+<base-card cardMargin="5px">
+    <base-grid
+        #bg
+        [name]="'宣传材料管理'"
+        [keyField]="'id'"
+        [nameField]="'title'"
+        [usePage]="true"
+        [usePopup]="true"
+        [showSort]="false"
+        [showExport]="false"
+        [columns]="columns"
+        [schema]="schema"
+        [searchForm]="searchForm"
+        [searchFormSchema]="searchFormSchema"
+        [searchFormButton]="searchFormButton"
+        [searchFormChangeDoSearch]="true"
+        [searchFormCommitWrapper]="searchFormCommitWrapper"
+        [customDetail]="editorTpl"
+        (customDetailClick)="onDetail($event)">
+    </base-grid>
+</base-card>
+
+<ng-template #editorTpl></ng-template>
+
+<base-popup
+    *ngIf="editing"
+    [title]="form.id ? '编辑宣传' : '新建宣传'"
+    [width]="'960px'"
+    [height]="'760px'"
+    [staticHeight]="true"
+    [showPopupFooter]="false"
+    (closeClick)="cancel()">
+    <div class="content">
+            <section class="editor">
+                <div class="grid">
+                    <label>主标题<input [(ngModel)]="form.title"></label>
+                    <label>副标题<input [(ngModel)]="form.subtitle"></label>
+                    <label>栏目
+                        <select [(ngModel)]="form.category">
+                            <option *ngFor="let item of categories" [value]="item">{{item}}</option>
+                        </select>
+                    </label>
+                    <label>状态
+                        <select [(ngModel)]="form.status">
+                            <option *ngFor="let item of statuses" [value]="item">{{item}}</option>
+                        </select>
+                    </label>
+                    <label>发布日期<input type="date" [(ngModel)]="form.publishDate"></label>
+                    <label class="check">置顶
+                        <input type="checkbox" [ngModel]="form.topFlag === 0" (ngModelChange)="form.topFlag = $event ? 0 : 1">
+                    </label>
+                    <label>素材来源<input [(ngModel)]="form.source"></label>
+                    <label>发布人<input [(ngModel)]="form.publisher"></label>
+                    <label class="wide">简介<textarea rows="3" [(ngModel)]="form.summary"></textarea></label>
+                    <label>封面图
+                        <input type="file" accept="image/*" (change)="onCover($event)">
+                        <img *ngIf="coverUrl()" [src]="coverUrl()" alt="">
+                    </label>
+                </div>
+
+                <div class="blocks">
+                    <div class="block-tools">
+                        <span>详情内容</span>
+                        <button nz-button nzSize="small" type="button" (click)="addBlock('p')">段落</button>
+                        <button nz-button nzSize="small" type="button" (click)="addBlock('h')">小标题</button>
+                        <button nz-button nzSize="small" type="button" (click)="addBlock('img')">插图</button>
+                        <button nz-button nzSize="small" type="button" (click)="addBlock('q')">引用</button>
+                    </div>
+                    <article class="block" *ngFor="let block of blocks; let i = index">
+                        <header>
+                            <strong>{{block.type === 'p' ? '段落' : block.type === 'h' ? '小标题' : block.type === 'img' ? '插图' : '引用'}}</strong>
+                            <span>
+                                <button nz-button nzSize="small" type="button" (click)="moveBlock(i, -1)">上移</button>
+                                <button nz-button nzSize="small" type="button" (click)="moveBlock(i, 1)">下移</button>
+                                <button nz-button nzSize="small" nzDanger type="button" (click)="removeBlock(i)">删除</button>
+                            </span>
+                        </header>
+                        <textarea *ngIf="block.type !== 'img'" rows="3" [(ngModel)]="block.text"></textarea>
+                        <div *ngIf="block.type === 'img'">
+                            <input type="file" accept="image/*" (change)="onBlockImage($event, block)">
+                            <img *ngIf="blockUrl(block)" [src]="blockUrl(block)" alt="">
+                            <input [(ngModel)]="block.caption" placeholder="图片说明">
+                        </div>
+                    </article>
+                </div>
+
+                <p class="message" *ngIf="message">{{message}}</p>
+                <div class="editor-ops">
+                    <button nz-button type="button" (click)="cancel()">取消</button>
+                    <button nz-button nzType="primary" type="button" [disabled]="saving" (click)="save()">{{saving ? '保存中' : '保存'}}</button>
+                </div>
+            </section>
+    </div>
+</base-popup>

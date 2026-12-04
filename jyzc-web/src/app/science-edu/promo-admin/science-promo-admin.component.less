@@ -1,0 +1,91 @@
+.editor {
+    padding: 4px 4px 28px;
+    color: rgba(0, 0, 0, 0.85);
+    font-size: 14px;
+}
+
+.editor-ops, .block header, .block-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.editor-ops {
+    justify-content: center;
+    margin-top: 16px;
+    padding-bottom: 8px;
+}
+
+:host ::ng-deep .search-form button[data-type='submit'] {
+    display: none;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.grid label, .wide {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.check {
+    flex-direction: row;
+    align-items: center;
+}
+
+.check input {
+    width: auto;
+    min-height: 0;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.grid input, .grid select, .grid textarea, .block textarea, .block input {
+    width: 100%;
+    min-height: 32px;
+    border: 1px solid #d9d9d9;
+    border-radius: 2px;
+    padding: 4px 11px;
+    background: #fff;
+    font: inherit;
+}
+
+.grid img, .block img {
+    display: block;
+    width: min(100%, 240px);
+    margin-top: 8px;
+}
+
+.block {
+    border: 1px solid #f0f0f0;
+    padding: 10px;
+    margin-top: 8px;
+    background: #fff;
+}
+
+.block header {
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.block-tools {
+    margin-top: 16px;
+}
+
+.message {
+    margin: 12px 0 0;
+    color: #ff4d4f;
+}
+
+@media (max-width: 760px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,30 @@
+<base-card cardMargin="5px">
+    <base-grid
+        #bg
+        [name]="'消息通知'"
+        [keyField]="'messageId'"
+        [nameField]="'topic'"
+        [usePage]="true"
+        [showSort]="false"
+        [columns]="columns"
+        [schema]="schema"
+        [popupWidth]="500"
+        [recordWrapper]="recordWrapper.bind(this)"
+        [customButtons]="customButtons"
+    ></base-grid>
+    <ng-template #customButtons>
+        <button nz-button nzType="primary" [disabled]="bg.checkData?.length !== 1" (click)="showMessageReadPanel = true;">接收情况</button>
+    </ng-template>
+</base-card>
+
+<base-popup
+    *ngIf="showMessageReadPanel"
+    (closeClick)="showMessageReadPanel = false"
+    [title]="'接收情况'"
+    [width]="'600px'"
+>
+    <!--自定义内容-->
+    <div class="content">
+        <hy-message-read [messageId]="bg.checkData[0]['messageId']"></hy-message-read>
+    </div>
+</base-popup>

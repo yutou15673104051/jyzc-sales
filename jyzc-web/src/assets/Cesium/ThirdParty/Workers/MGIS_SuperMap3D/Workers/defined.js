@@ -1,0 +1,1 @@
+function defined(_0x814caf){return _0x814caf!==undefined&&_0x814caf!==null;}

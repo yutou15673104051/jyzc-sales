@@ -1,0 +1,17 @@
+<nz-layout class="index-page">
+    <nz-header #indexHeader class="fixed-header">
+        <div class="header navbar">
+            <div class="left-menu">
+                <div class="title" #logo>
+                </div>
+                <main-first-menu
+                    (topMenuChange)="topMenuChange($event)"
+                    [maxWidth]="remainWidth">
+                </main-first-menu>
+            </div>
+        </div>
+    </nz-header>
+    <nz-content>
+        <main-menu [menu]="menu" [height]="contentHeight"></main-menu>
+    </nz-content>
+</nz-layout>

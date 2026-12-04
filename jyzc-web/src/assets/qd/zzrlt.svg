@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <defs>
+        <style>
+            .zzrlt-cls-1 {
+                fill: currentColor;
+                fill-rule: evenodd;
+            }
+        </style>
+    </defs>
+    <path id="统计" class="zzrlt-cls-1"
+          d="M1798,201h3v13h-3V201Zm-4,15h23.5a0.5,0.5,0,0,1,0,1H1794v-1Zm0.5-21a0.5,0.5,0,0,1,.5.5V217h-1V195.5A0.5,0.5,0,0,1,1794.5,195Zm8.5,2h3v17h-3V197Zm5,10h3v7h-3v-7Zm5-4h3v11h-3V203Z"
+          transform="translate(-1794 -194)"/>
+</svg>

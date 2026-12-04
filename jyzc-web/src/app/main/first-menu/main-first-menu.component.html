@@ -1,0 +1,133 @@
+<div class="menu-scroll-wrap" [class.native-scroll]="needNativeScroll">
+    <button type="button"
+            class="menu-scroll-arrow"
+            *ngIf="showArrows"
+            [class.disabled]="!canSlideLeft"
+            [disabled]="!canSlideLeft"
+            (click)="slideLeft()"
+            aria-label="左移菜单">
+        <i nz-icon nzType="left" nzTheme="outline"></i>
+    </button>
+
+    <div class="menu-scroll-viewport" [style.width.px]="needNativeScroll ? null : viewportWidth">
+        <ul class="main-first-menu2"
+            nz-menu
+            [nzMode]="'horizontal'"
+            [nzTheme]="'dark'"
+            [style.transform]="needNativeScroll ? 'none' : trackTransform">
+            <ng-container *ngFor="let menu of menus;">
+                <li nz-menu-item *ngIf="menu.openType !== 'OPEN' && !isForestPatrolMenu(menu) && !isScienceEduMenu(menu)"
+                    [routerLink]="menu.routerLink"
+                    routerLinkActive="ant-menu-item-selected"
+                    class="ant-menu-item"
+                >
+                    <span class="menu-name">{{ menu.name }}</span>
+                </li>
+                <li *ngIf="menu.openType !== 'OPEN' && isScienceEduMenu(menu)"
+                    (click)="openScienceEdu(menu)"
+                    class="ant-menu-item"
+                >
+                    <span class="menu-name">{{ menu.name }}</span>
+                </li>
+                <li *ngIf="menu.openType !== 'OPEN' && isForestPatrolMenu(menu)"
+                    (click)="openForestPatrol()"
+                    class="ant-menu-item"
+                >
+                    <span class="menu-name">{{ menu.name }}</span>
+                </li>
+                <li *ngIf="menu.openType === 'OPEN'"
+                    (click)="openMenu(menu)"
+                    class="ant-menu-item"
+                >
+                    <span nz-icon nzType="qd:menu" nzTheme="outline"></span>
+                    <span>{{ menu.name }}</span>
+                </li>
+            </ng-container>
+        </ul>
+    </div>
+
+    <button type="button"
+            class="menu-scroll-arrow"
+            *ngIf="showArrows"
+            [class.disabled]="!canSlideRight"
+            [disabled]="!canSlideRight"
+            (click)="slideRight()"
+            aria-label="右移菜单">
+        <i nz-icon nzType="right" nzTheme="outline"></i>
+    </button>
+</div>
+
+<i *ngIf="showBack" nz-icon nzType="main:back_yw" theme="fill" (click)="backToParent()" class="back-btn"></i>
+
+<ng-template #notificationTemplate let-notification let-data="data">
+    <div class="ant-notification-notice-content">
+        <div>
+            <div class="ant-notification-notice-message">{{ data.topic }}</div>
+            <div class="ant-notification-notice-description">
+                {{ data.content }}
+            </div>
+            <span class="ant-notification-notice-btn">
+            <button nz-button nzType="primary" nzSize="small" (click)="readMessage(data);notification.close()">
+              <span>设为已读</span>
+            </button>
+          </span>
+        </div>
+    </div>
+</ng-template>
+<a nz-dropdown
+   nzTrigger="click"
+   nzBackdrop="false"
+   [nzDropdownMenu]="menu"
+   [(nzVisible)]="settingsColor2"
+   [class.dropDownIcon]="settingsColor2"
+   class="dropUpIcon userDrop"
+   (nzVisibleChange)="visibleChange($event)">
+    <div class="user"></div>
+    <div class="box">
+        <span>{{ sessionUser?.userName }}</span>
+        <span *ngIf="sessionUser?.mainDeptName">【{{ sessionUser?.mainDeptName }}】</span>
+    </div>
+    <span nz-icon nzType="caret-down" theme="outline" style="display: inline-block; margin-right: 10px;"></span>
+</a>
+<nz-dropdown-menu #menu="nzDropdownMenu">
+    <ul nz-menu nzSelectable>
+        <ng-container *ngIf="showModifyList">
+            <li nz-menu-item (click)="showModifyUser = true" *ngIf="environment.public">
+                <i nz-icon nzType="main:edit_yw" theme="fill"
+                   style="font-size: 16px;min-width: 12px;margin-right: 8px"></i>
+                修改资料
+            </li>
+            <li nz-menu-item (click)="showModifyPassword = true">
+                <i class="hy-dropdown-icon" nz-icon nzType="main:hy-modify-password" theme="fill"
+                   style="font-size: 16px;min-width: 12px;margin-right: 8px"></i>
+                修改密码
+            </li>
+            <li nz-menu-item (click)="backToCas2()" *ngIf="!environment.public && environment.qdxc">
+                <i class="hy-dropdown-icon" nz-icon nzType="main:exit_yw" theme="fill"
+                   style="font-size: 16px;min-width: 12px;margin-right: 8px"></i>
+                返回导航页
+            </li>
+            <li nz-menu-item (click)="signOut()">
+                <i class="hy-dropdown-icon" nz-icon nzType="poweroff"
+                   style="font-size: 16px;min-width: 12px;margin-right: 8px"></i>
+                退出系统
+            </li>
+        </ng-container>
+        <ng-container *ngIf="! showModifyList">
+        </ng-container>
+    </ul>
+</nz-dropdown-menu>
+
+<ng-container *ngIf="showModifyUser">
+    <user-modify
+        [record]="record"
+        (eventClose)="showModifyUser = false">
+    </user-modify>
+</ng-container>
+
+<ng-container *ngIf="showModifyPassword">
+    <ou-password-modify
+        (eventClose)="showModifyPassword = false"
+    >
+    </ou-password-modify>
+</ng-container>

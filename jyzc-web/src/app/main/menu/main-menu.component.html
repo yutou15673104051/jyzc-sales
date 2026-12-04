@@ -1,0 +1,89 @@
+<nz-layout class="main-menu-layout">
+    <nz-sider *ngIf="showSecond" [nzWidth]="230" [nzTheme]="'light'"  class="hy-menu" >
+        <!--菜单列表-->
+        <ul nz-menu [nzMode]="'inline'" nzTheme="dark">
+            <ng-container *ngFor="let m of menu">
+                <li class="ant-menu-item" *ngIf="m.openType === 'OPEN'" (click)="openMenu(m)">
+                    <img class="menu-icon" *ngIf="m.icon" [src]="m.icon">
+                    {{m.name}}
+                </li>
+                <li class="ant-menu-item" *ngIf="m.type === 'MENU' && m.openType !== 'OPEN' && isForestPatrolMenu(m)"
+                    (click)="openForestPatrol($event)">
+                    <img class="menu-icon" *ngIf="m.icon" [src]="m.icon">
+                    {{m.name}}
+                </li>
+                <li class="ant-menu-item" *ngIf="m.type === 'MENU' && m.openType !== 'OPEN' && isScienceEduMenu(m)"
+                    (click)="openScienceEdu(m, $event)">
+                    <img class="menu-icon" *ngIf="m.icon" [src]="m.icon">
+                    {{m.name}}
+                </li>
+                <li routerLinkActive="ant-menu-item-selected"
+                    *ngIf="m.type === 'MENU' && m.openType !== 'OPEN' && !isForestPatrolMenu(m) && !isScienceEduMenu(m)"
+                    nz-menu-item [routerLink]="[m.routerLink]">
+                    <img class="menu-icon" *ngIf="m.icon" [src]="m.icon">
+                    {{m.name}}
+                </li>
+                <li *ngIf="m.type === 'MODULE'" nz-submenu nzOpen="{{ activeRouter.indexOf(m.routerLink) >= 0 }}">
+                    <span title>
+                        <img class="menu-icon" *ngIf="m.icon" [src]="m.icon">
+                        {{m.name}}
+                    </span>
+                    <ul>
+                        <ng-container *ngFor="let c of m.children">
+                            <li nz-menu-item *ngIf="c.openType === 'OPEN'" nzSelected="{{ c.routerLink === activeRouter }}"
+                                (click)="openMenu(c)">
+                                <img class="menu-icon" *ngIf="c.icon" [src]="c.icon">
+                                {{c.name}}
+                            </li>
+                            <li class="ant-menu-item" *ngIf="c.openType !== 'OPEN' && c.type !== 'MODULE' && isForestPatrolMenu(c)"
+                                (click)="openForestPatrol($event)">
+                                <img class="menu-icon" *ngIf="c.icon" [src]="c.icon">
+                                {{c.name}}
+                            </li>
+                            <li class="ant-menu-item" *ngIf="c.openType !== 'OPEN' && c.type !== 'MODULE' && isScienceEduMenu(c)"
+                                (click)="openScienceEdu(c, $event)">
+                                <img class="menu-icon" *ngIf="c.icon" [src]="c.icon">
+                                {{c.name}}
+                            </li>
+                            <li routerLinkActive="ant-menu-item-selected" nz-menu-item *ngIf="c.openType !== 'OPEN' && c.type !== 'MODULE' && !isForestPatrolMenu(c) && !isScienceEduMenu(c)" [routerLink]="[c.routerLink]" nzSelected="{{ c.routerLink === activeRouter }}">
+                                <img class="menu-icon" *ngIf="c.icon" [src]="c.icon">
+                                {{c.name}}
+                            </li>
+                            <li *ngIf="c.type === 'MODULE'" nz-submenu nzOpen="{{ activeRouter.indexOf(c.routerLink) >= 0 }}">
+                                <span title>
+                                    <img class="menu-icon" *ngIf="c.icon" [src]="c.icon">
+                                    {{c.name}}
+                                </span>
+                                <ul>
+                                    <ng-container *ngFor="let d of c.children">
+                                        <li routerLinkActive="ant-menu-item-selected" nz-menu-item *ngIf="d.openType !== 'OPEN'" [routerLink]="[d.routerLink]" nzSelected="{{ d.routerLink === activeRouter }}">
+                                            <img class="menu-icon" *ngIf="d.icon" [src]="d.icon">
+                                            {{d.name}}
+                                        </li>
+                                    </ng-container>
+                                </ul>
+                            </li>
+                        </ng-container>
+                    </ul>
+                </li>
+            </ng-container>
+        </ul>
+    </nz-sider>
+    <nz-content>
+        <!--面包屑-->
+        <!--<div *ngIf="showBreadcrumb">-->
+        <!--    <hy-breadcrumb></hy-breadcrumb>-->
+        <!--</div>-->
+        <div #ccc style="position: relative;">
+            <!--<base-modal>-->
+            <div class="content" style="padding: 0;overflow: hidden;" [style.height]="height">
+                <router-outlet></router-outlet>
+            </div>
+            <!--</base-modal>-->
+        </div>
+    </nz-content>
+</nz-layout>
+
+
+
+

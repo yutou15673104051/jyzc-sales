@@ -1,0 +1,225 @@
+<div class="login-container2"
+     [style.background-image]="'url(/assets/main/images/loading/登录背景图.png)'">
+    <div class="login-stage">
+        <!-- 左侧品牌区 -->
+        <div class="brand-panel">
+            <div class="brand-watermark">JIANGYU</div>
+            <div class="brand-title">
+                <div>江域资产</div>
+                <div>江域资产处置一体化管控平台</div>
+            </div>
+            <div class="copyright">Copyright@广州林和西大都会广场3212总部</div>
+  
+        </div>
+
+        <!-- 右侧登录表单区 -->
+        <div class="form-panel">
+            <div class="header-box">
+                <div class="title">欢迎{{isRegister ? '注册' : '登录'}}</div>
+          <!--       <div class="register-link">
+                    {{isRegister ? '已有' : '没有'}}账号吗？
+                    <span (click)="isRegister = !isRegister">去{{isRegister ? '登录' : '注册'}}！</span>
+                </div> -->
+
+                <div *ngIf="resetKey" class="login-form-container">
+                    <form nz-form [formGroup]="resetPasswordForm" class="login-form">
+                        <nz-form-item>
+                            <nz-form-control>
+                                <span class="reset-tip">{{resetText}}</span>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <nz-form-item>
+                            <nz-form-control>
+                                <nz-input-group [nzSuffix]="nzSuffixTemplate"
+                                                nzPrefixIcon="anticon anticon-main:password">
+                                    <input [(ngModel)]="resetPassword" formControlName="password" nz-input
+                                           placeholder="请输入密码" type="password">
+                                </nz-input-group>
+                                <ng-template #nzSuffixTemplate>
+                                    <button (click)="doResetPassword()" [nzType]="'primary'" nz-button>
+                                        修改密码
+                                    </button>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </form>
+                </div>
+
+                <div *ngIf="!resetKey" class="login-form-container">
+                    <!-- 登录 -->
+                    <form (ngSubmit)="submitForm()" *ngIf="!isRegister" [formGroup]="validateForm" class="login-form" nz-form>
+                        <nz-form-item *ngIf="!systemLogin">
+                            <nz-form-control [nzErrorTip]="errorTpl">
+                                <nz-input-group nzPrefixIcon="main:u">
+                                    <input type="text" nz-input formControlName="userName"
+                                           autocomplete="off"
+                                           [(ngModel)]="login.userName"
+                                           placeholder="请输入用户名">
+                                </nz-input-group>
+                                <ng-template #errorTpl let-control>
+                                    <ng-container
+                                        *ngIf="validateForm.get('userName').dirty && validateForm.get('userName').errors">
+                                        请输入用户名！
+                                    </ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <nz-form-item>
+                            <nz-form-control [nzErrorTip]="errorTpl">
+                                <nz-input-group nzPrefixIcon="main:password" [nzSuffix]="suffixTemplate">
+                                    <input [type]="passwordVisible ? 'text' : 'password'"
+                                           nz-input
+                                           autocomplete="new-password"
+                                           name="password"
+                                           [readonly]="readonly"
+                                           (blur)="readonly = true"
+                                           (focus)="focus()"
+                                           formControlName="password"
+                                           [(ngModel)]="login.password"
+                                           placeholder="请输入登录密码">
+                                </nz-input-group>
+                                <ng-template #suffixTemplate>
+                                    <span
+                                        nz-icon
+                                        [nzType]="passwordVisible ? 'eye' : 'eye-invisible'"
+                                        (click)="passwordVisible = !passwordVisible"
+                                    ></span>
+                                </ng-template>
+                                <ng-template #errorTpl let-control>
+                                    <ng-container
+                                        *ngIf="validateForm.get('password').dirty && validateForm.get('password').errors">请输入密码！
+                                    </ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <nz-form-item *ngIf="ssoService.getNeedVerifyCode()" style="position:relative;">
+                            <nz-form-control class="cc">
+                                <nz-input-group nzPrefixIcon="main:verifycode">
+                                    <input
+                                        [style.width]="'calc(100% - ' + (widthScale * 114) + ' + px)'"
+                                        type="text" nz-input formControlName="verifyCode"
+                                        [(ngModel)]="login.verifyCode" placeholder="请输入验证码">
+                                    <div class="yzm-namer" [style.width.px]="widthScale * 114">
+                                        <img class="getVerifyCodeImage" [src]="verifyCodeSrc" (click)="refreshVerifyCode()"
+                                             alt="验证码">
+                                    </div>
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <div *ngIf="errorMessage" class="errorMessage">{{errorMessage}}</div>
+                        <div class="form-extra">
+                            <label class="remember-me" *ngIf="validateForm.get('rememberMe')">
+                                <input type="checkbox" formControlName="rememberMe">
+                                <span>记住账号</span>
+                            </label>
+                            <a class="forgot-link" (click)="forgotPassword()">忘记密码?</a>
+                        </div>
+                        <a *ngIf="environment.public" nz-button nzType="link"
+                           class="apply-account"
+                           [routerLink]="'/register'">申请帐号</a>
+                        <button (click)="doLogin()" nz-button class="login-form-button"
+                                [disabled]="!validateForm.valid"
+                                [nzType]="'primary'">
+                            登&nbsp;录
+                        </button>
+                    </form>
+                    <!-- 注册 -->
+                    <form (ngSubmit)="submitForm()" *ngIf="isRegister" [formGroup]="validateForm" class="login-form" nz-form>
+                        <nz-form-item *ngIf="!systemLogin">
+                            <nz-form-control [nzErrorTip]="errorTpl">
+                                <nz-input-group nzPrefixIcon="main:u">
+                                    <input type="text" nz-input formControlName="userName"
+                                           autocomplete="off"
+                                           [(ngModel)]="login.userName"
+                                           placeholder="请输入用户名">
+                                </nz-input-group>
+                                <ng-template #errorTpl let-control>
+                                    <ng-container
+                                        *ngIf="validateForm.get('userName').dirty && validateForm.get('userName').errors">
+                                        请输入用户名！
+                                    </ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <nz-form-item>
+                            <nz-form-control [nzErrorTip]="errorTpl">
+                                <nz-input-group nzPrefixIcon="main:password" [nzSuffix]="suffixTemplate">
+                                    <input [type]="passwordVisible ? 'text' : 'password'"
+                                           nz-input
+                                           autocomplete="new-password"
+                                           name="password"
+                                           [readonly]="readonly"
+                                           (blur)="readonly = true"
+                                           (focus)="focus()"
+                                           formControlName="password"
+                                           [(ngModel)]="login.password"
+                                           placeholder="请输入密码">
+                                </nz-input-group>
+                                <ng-template #suffixTemplate>
+                                    <span
+                                        nz-icon
+                                        [nzType]="passwordVisible ? 'eye' : 'eye-invisible'"
+                                        (click)="passwordVisible = !passwordVisible"
+                                    ></span>
+                                </ng-template>
+                                <ng-template #errorTpl let-control>
+                                    <ng-container
+                                        *ngIf="validateForm.get('password').dirty && validateForm.get('password').errors">请输入密码！
+                                    </ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <nz-form-item>
+                            <nz-form-control [nzErrorTip]="errorTpl">
+                                <nz-input-group nzPrefixIcon="main:password" [nzSuffix]="suffixTemplate2">
+                                    <input [type]="passwordVisible ? 'text' : 'password'"
+                                           nz-input
+                                           autocomplete="new-password"
+                                           name="passwordConfirm"
+                                           [readonly]="readonly"
+                                           (blur)="readonly = true"
+                                           (focus)="focus()"
+                                           formControlName="password"
+                                           [(ngModel)]="login.password"
+                                           placeholder="请再次输入密码">
+                                </nz-input-group>
+                                <ng-template #suffixTemplate2>
+                                    <span
+                                        nz-icon
+                                        [nzType]="passwordVisible ? 'eye' : 'eye-invisible'"
+                                        (click)="passwordVisible = !passwordVisible"
+                                    ></span>
+                                </ng-template>
+                                <ng-template #errorTpl let-control>
+                                    <ng-container
+                                        *ngIf="validateForm.get('password').dirty && validateForm.get('password').errors">请再次输入密码！
+                                    </ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <nz-form-item *ngIf="ssoService.getNeedVerifyCode()" style="position:relative;">
+                            <nz-form-control class="cc">
+                                <nz-input-group nzPrefixIcon="main:verifycode">
+                                    <input
+                                        [style.width]="'calc(100% - ' + (widthScale * 114) + ' + px)'"
+                                        type="text" nz-input formControlName="verifyCode"
+                                        [(ngModel)]="login.verifyCode" placeholder="请输入验证码">
+                                    <div class="yzm-namer" [style.width.px]="widthScale * 114">
+                                        <img class="getVerifyCodeImage" [src]="verifyCodeSrc" (click)="refreshVerifyCode()"
+                                             alt="验证码">
+                                    </div>
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                        <div *ngIf="errorMessage" class="errorMessage">{{errorMessage}}</div>
+                        <button (click)="doLogin()" nz-button class="login-form-button"
+                                [disabled]="!validateForm.valid"
+                                [nzType]="'primary'">
+                            注&nbsp;册
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

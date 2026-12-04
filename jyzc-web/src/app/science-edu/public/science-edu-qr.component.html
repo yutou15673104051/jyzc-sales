@@ -1,0 +1,6 @@
+<aside class="se-qr" *ngIf="desktop">
+    <canvas #board width="108" height="108" aria-label="科普宣传二维码"></canvas>
+<!--    <p *ngIf="!localOnly">手机扫码，免登录访问</p>
+    <p *ngIf="localOnly">请用局域网地址打开，手机才能扫开</p>-->
+    <button type="button" [disabled]="!ready" (click)="download()">下载二维码</button>
+</aside>

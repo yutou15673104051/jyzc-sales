@@ -1,0 +1,39 @@
+* {
+  scrollbar-color: auto;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+}
+.tr-hover-pointer {
+  cursor: pointer;
+}
+.word-wrap {
+  max-width: 50px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ant-table.ant-table-small .nz-table-hide-scrollbar {
+  overflow: hidden !important;
+  border-right: 6px solid transparent;
+}
+.ant-layout {
+  background: #fff!important;
+}
+.ant-checkbox-disabled,
+.ant-checkbox-disabled:hover {
+  cursor: default !important;
+}
+@font-face {
+  font-family: 'YouSheBiaoTiHei';
+  src: url("src/assets/fonts/YouSheBiaoTiHei.ttf");
+  font-display: swap;
+  /* 推荐：避免文本闪烁 */
+}
+.base-popup-container > .popup-mask {
+  z-index: 10 !important;
+}

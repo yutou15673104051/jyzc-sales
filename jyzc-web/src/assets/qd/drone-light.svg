@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- 外层光晕 -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#00ffff;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#00ffff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  <!-- 外圈光晕 -->
+  <circle cx="24" cy="24" r="20" fill="url(#glow)" opacity="0.8">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <!-- 中心亮点 -->
+  <circle cx="24" cy="24" r="8" fill="#ffffff">
+    <animate attributeName="r" values="6;10;6" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <!-- 核心点 -->
+  <circle cx="24" cy="24" r="4" fill="#00ffff">
+    <animate attributeName="opacity" values="0.8;1;0.8" dur="0.5s" repeatCount="indefinite"/>
+  </circle>
+</svg>

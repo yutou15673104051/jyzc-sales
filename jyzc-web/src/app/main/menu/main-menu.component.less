@@ -1,0 +1,77 @@
+:host {
+    display: block;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.main-menu-layout {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.hy-menu {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(24, 144, 255, 0.45) transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(24, 144, 255, 0.45);
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    background: #EBF1FA;
+
+    .ant-menu-dark {
+        background: #EBF1FA;
+        color: #4A5568;
+    }
+
+    ::ng-deep .ant-menu-inline.ant-menu-sub {
+        background: #EBF1FA;
+    }
+
+    ::ng-deep .ant-menu-submenu {
+        background: rgba(255, 255, 255, 0.45);
+        margin: 1px 0 0 0;
+        color: #4A5568;
+
+        > .ant-menu-submenu-title {
+            margin: 1px 0 0 0;
+            color: #4A5568;
+        }
+    }
+
+    ::ng-deep .ant-menu-item {
+        background: rgba(255, 255, 255, 0.35);
+        margin: 1px 0 0 0;
+        color: #4A5568;
+
+        > .ant-menu-item-title {
+            margin: 1px 0 0 0;
+        }
+
+        &.ant-menu-item-selected {
+            background: #FFFFFF;
+            color: #1890FF;
+        }
+    }
+
+    ::ng-deep .ant-menu-item:hover,
+    ::ng-deep .ant-menu-submenu-title:hover {
+        color: #1890FF;
+    }
+}

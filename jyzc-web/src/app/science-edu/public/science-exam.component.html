@@ -1,0 +1,112 @@
+<section class="page">
+    <science-edu-head title="答题" backLabel="返回首页" (back)="leave()"></science-edu-head>
+
+    <div class="exam" [class.is-start]="phase === 'idle'" *ngIf="phase === 'idle'">
+        <div class="exam-shell">
+            <div class="exam-card start-card">
+                <div class="badge"><span class="se-ico exam"></span></div>
+                <div class="eyebrow">NATURE QUIZ</div>
+                <h1>业务知识小挑战</h1>
+                <p>从题库里随机抽出 10 道单选题，答完就能看到得分。不用登录，答错也没关系，每题都有小讲解。</p>
+                <div class="start-facts">
+                    <div class="f"><b>10</b><span>道题目</span></div>
+                    <div class="f"><b>10</b><span>分 / 题</span></div>
+                    <div class="f"><b>3–5</b><span>分钟</span></div>
+                </div>
+                <button type="button" class="k-btn primary lg" [disabled]="loading" (click)="start()">
+                    {{loading ? '正在抽题' : '开始答题'}} <span class="se-ico arrow"></span>
+                </button>
+                <p class="hint" *ngIf="tip">{{tip}}</p>
+                <p class="hint">答题过程不采集姓名、手机号等任何个人信息</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="exam" *ngIf="phase === 'answering' && question">
+        <div class="exam-shell">
+            <div class="exam-card">
+                <div class="exam-top">
+                    <div class="exam-count">第 <b>{{index + 1}}</b> / {{list.length}} 题</div>
+                    <div class="hint">单选题 · 每题 10 分</div>
+                </div>
+                <div class="bar"><i [style.width.%]="progress"></i></div>
+                <h2 class="q-title"><span class="no">{{pad(index + 1)}}</span>{{question.stem}}</h2>
+                <div class="q-media" *ngIf="question.mediaType === '图片' && question.mediaFile">
+                    <img [src]="media(question.mediaFile)" alt="">
+                </div>
+                <div class="q-media" *ngIf="question.mediaType === '视频' && question.mediaFile">
+                    <video [src]="media(question.mediaFile)" controls playsinline preload="metadata"></video>
+                </div>
+                <div class="options" [class.shake]="shaking" role="radiogroup">
+                    <button type="button" class="opt" *ngFor="let text of options(question); let i = index"
+                            [class.sel]="chosen(i)" (click)="choose(i)">
+                        <span class="k">{{letter(i)}}</span><span>{{text}}</span>
+                    </button>
+                </div>
+            </div>
+            <div class="exam-actions">
+                <div class="left">
+                    <button type="button" class="k-btn ghost" (click)="prev()" [disabled]="index === 0">
+                        <span class="se-ico back"></span>上一题
+                    </button>
+                </div>
+                <span class="tip">{{tipText}}</span>
+                <button type="button" class="k-btn primary lg" *ngIf="index < list.length - 1" (click)="next()">
+                    下一题 <span class="se-ico arrow"></span>
+                </button>
+                <button type="button" class="k-btn accent lg" *ngIf="index === list.length - 1" [disabled]="loading" (click)="submit()">
+                    提交答卷 <span class="se-ico check"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="exam" *ngIf="phase === 'result' && result">
+        <div class="result">
+            <div class="result-card">
+                <div class="eyebrow">YOUR SCORE</div>
+                <div class="ring">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="track" cx="60" cy="60" r="54"/>
+                        <circle class="prog" cx="60" cy="60" r="54"
+                                [attr.stroke]="level.color"
+                                [attr.stroke-dasharray]="ringLength"
+                                [attr.stroke-dashoffset]="ringOffset"/>
+                    </svg>
+                    <div class="num"><b>{{result.score}}</b><span>分</span></div>
+                </div>
+                <h1>{{level.title}}</h1>
+                <p class="lead">{{level.desc}}</p>
+                <div class="result-stats">
+                    <div class="s"><b>{{result.correct}} / {{result.total}}</b><span>答对题数</span></div>
+                    <div class="s"><b>{{durationText}}</b><span>用时</span></div>
+                    <div class="s"><b>{{result.fullScore}}</b><span>满分</span></div>
+                </div>
+                <div class="result-actions">
+                    <button type="button" class="k-btn primary lg" (click)="again()">再答一次</button>
+                    <button type="button" class="k-btn ghost lg" (click)="home()">返回首页</button>
+                </div>
+                <details class="detail-box">
+                    <summary>看看每题的对错 <span class="se-ico chev"></span></summary>
+                    <div class="dl-row" *ngFor="let item of result.items; let i = index" [class.ok]="item.right" [class.no]="!item.right">
+                        <div class="flag">{{item.right ? '✓' : '×'}}</div>
+                        <div>
+                            <div class="qt">{{i + 1}}. {{item.stem}}</div>
+                            <div class="dl-media" *ngIf="item.mediaType === '图片' && item.mediaFile">
+                                <img [src]="media(item.mediaFile)" alt="">
+                            </div>
+                            <div class="dl-media" *ngIf="item.mediaType === '视频' && item.mediaFile">
+                                <video [src]="media(item.mediaFile)" controls playsinline></video>
+                            </div>
+                            <div class="ex" *ngIf="item.right">答对了<br><b>解析：</b>{{item.explanation}}</div>
+                            <div class="ex" *ngIf="!item.right">
+                                你的选择：{{letter(item.selected)}}. {{optionText(item, item.selected)}} · 正确答案：{{letter(item.answerIndex)}}. {{optionText(item, item.answerIndex)}}
+                                <br><b>解析：</b>{{item.explanation}}
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+<div class="se launch-wrap" *ngIf="!standalone">
+    <div class="launch">
+        <img src="assets/science-edu/icons/logo.svg" alt="">
+        <h1>销售学习</h1>
+        <p>已在新窗口打开。人员、楼盘、成交案例和答题都在新窗口里操作。</p>
+        <button type="button" class="k-btn primary" (click)="open()">再次打开</button>
+    </div>
+</div>
+<div class="se standalone" *ngIf="standalone">
+    <router-outlet></router-outlet>
+    <div class="ktoast" [class.show]="ui.toastText">{{ui.toastText}}</div>
+    <div class="kmodal-mask" *ngIf="ui.modal" (click)="ui.close(false)">
+        <div class="kmodal" (click)="$event.stopPropagation()">
+            <div class="ic"><span class="se-ico help"></span></div>
+            <h3>{{ui.modal.title}}</h3>
+            <p>{{ui.modal.desc}}</p>
+            <div class="row">
+                <button type="button" class="k-btn ghost" (click)="ui.close(false)">{{ui.modal.cancel}}</button>
+                <button type="button" class="k-btn primary" (click)="ui.close(true)">{{ui.modal.ok}}</button>
+            </div>
+        </div>
+    </div>
+</div>

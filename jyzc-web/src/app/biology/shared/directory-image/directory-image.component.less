@@ -1,0 +1,58 @@
+:host {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    padding: 10px 12px 6px;
+    overflow: visible;
+}
+
+.bio-dir-img-empty {
+    color: inherit;
+    white-space: nowrap;
+}
+
+.bio-dir-img-thumb {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    line-height: 0;
+    appearance: none;
+    outline: none;
+
+    img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 2px;
+        display: block;
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.bio-dir-img-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: #ff4d4f;
+    color: #fff;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.bio-dir-img-gallery {
+    display: none;
+}

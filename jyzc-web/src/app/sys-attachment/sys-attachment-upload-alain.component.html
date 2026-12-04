@@ -1,0 +1,106 @@
+<sf-item-wrap [id]="id"
+              [schema]="schema"
+              [ui]="ui"
+              [showError]="showError"
+              [error]="error"
+              [showTitle]="schema.title">
+    <nz-upload
+        class="sys-attachment-upload-alain-upload-list-inline"
+        [(nzFileList)]="fileList"
+        [nzCustomRequest]="customRequest2.bind(this)"
+        [nzAccept]="ui.accept"
+        [nzFilter]="ui.filter"
+        [nzFileType]="ui.fileType"
+        [nzMultiple]="!!ui.multiple"
+        [nzShowUploadList]="ui.nzShowUploadList"
+        [nzRemove]="customRemove.bind(this)"
+        (nzChange)="change($event)"
+        nzListType="picture"
+        [nzPreview]="handlePreview.bind(this)"
+        [nzFileListRender]="fileListRender"
+    >
+        <button nz-button type="button" title="点击添加" *ngIf="showUploadTrigger">
+            <span><i nz-icon nzType="plus"></i></span>
+        </button>
+    </nz-upload>
+
+    <!--    <ng-template #fileListRender let-item>
+            <div style="display: none;">
+                <ng-container *ngFor="let file of fileList">
+                    <ng-container *ngIf="file.response?.picture">
+                        <img src="{{file.url}}">
+                    </ng-container>
+                </ng-container>
+            </div>
+        </ng-template>-->
+
+    <ng-template #fileListRender let-node>
+
+        <div nz-row nzGutter="8">
+            <ng-container *ngFor="let file of fileList">
+                <div
+                    style="width: 100%; height: 60px; border: 1px solid #ddd; border-radius: 3px; display: flex; margin-top: 10px; position:relative;">
+                    <div
+                        style="width: 80px; height: 60px; display:flex; justify-content: center; align-items: center;">
+                            <span *ngIf="!showImageThumb(file)"
+                                  nz-icon
+                                  [nzType]="showVideoThumb(file) ? 'play-circle' : 'file-text'"
+                                  [nzTheme]="showVideoThumb(file) ? 'fill' : 'outline'"
+                                  [style.font-size.px]="showVideoThumb(file) ? 28 : null"
+                                  [style.cursor]="showVideoThumb(file) ? 'pointer' : null"
+                                  (click)="showVideoThumb(file) && showPreviewFile(file)"></span>
+                        <img *ngIf="showImageThumb(file)"
+                             [src]="getShowFileUrl(file)"
+                             style="width: 60px; height: 60px;margin-top: -15px;cursor:pointer"
+                             (click)="showPreviewFile(file)">
+                    </div>
+                    <div style="flex: 1; height: 60px; display:flex; align-items: center;">
+                        {{ file.name }}
+                    </div>
+                    <div
+                        style="width: 80px; height: 58px; display: flex; justify-content: center; align-items: flex-end;">
+                        <div style="cursor: pointer;margin:0 8px;"
+                                *ngIf="readyToPreview(file)"
+                                (click)="showPreviewFile(file)">
+                            <i style="font-size: 14px;color:#000" nz-icon nzType="eye" nzTheme="outline"></i>
+                        </div>
+                        <div  style="cursor: pointer" *ngIf="progressValue[file.name] >= 100 && file.response"
+                                (click)="downloadFile(file)">
+                            <i style="font-size: 14px;color:#000" nz-icon nzType="download" nzTheme="outline"></i>
+                        </div>
+                        <div style="cursor: pointer;margin:0 8px;"
+                                (click)="removeFile(file)">
+                            <i style="font-size: 14px;color:#000" nz-icon nzType="delete" nzTheme="outline"></i>
+                        </div>
+                    </div>
+                    <div style="width: 74%; height: 20px; position: absolute; left: 2%; bottom: 2px;">
+                        <nz-progress *ngIf="progressValue[file.name] >= 0"
+                                     [nzPercent]="progressValue[file.name]"></nz-progress>
+                    </div>
+                </div>
+            </ng-container>
+
+        </div>
+
+    </ng-template>
+
+</sf-item-wrap>
+
+<!--<div #attachmentList style="display: none;">
+    <ng-container *ngFor="let file of fileList">
+        <ng-container *ngIf="file.response?.picture">
+            <img src="{{file.url}}">
+        </ng-container>
+    </ng-container>
+</div>-->
+
+
+<ng-template #videoPreviewTpl>
+    <video
+        *ngIf="fileUrl"
+        [src]="fileUrl"
+        controls
+        autoplay
+        style="width:100%;max-height:70vh;background:#000;display:block"
+    ></video>
+</ng-template>

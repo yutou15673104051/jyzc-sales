@@ -1,0 +1,17 @@
+<base-card cardMargin="5px">
+    <base-grid
+        [name]="'成交业务'"
+        [keyField]="'id'"
+        [nameField]="'title'"
+        [usePage]="true"
+        [showSort]="false"
+        [columns]="columns"
+        [schema]="schema"
+        [searchForm]="searchForm"
+        [searchFormSchema]="searchFormSchema"
+        [popupWidth]="900"
+        [popupHeight]="720"
+        [recordWrapper]="recordWrapper.bind(this)"
+        [commitWrapper]="commitWrapper.bind(this)"
+    ></base-grid>
+</base-card>

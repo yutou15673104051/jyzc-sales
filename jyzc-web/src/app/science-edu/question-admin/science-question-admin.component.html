@@ -1,0 +1,33 @@
+<base-card cardMargin="5px">
+    <base-grid
+        #bg
+        [name]="'题库管理'"
+        [keyField]="'id'"
+        [nameField]="'stem'"
+        [usePage]="true"
+        [showSort]="false"
+        [showExport]="false"
+        [columns]="columns"
+        [schema]="schema"
+        [searchForm]="searchForm"
+        [searchFormSchema]="searchFormSchema"
+        [searchFormButton]="searchFormButton"
+        [popupWidth]="760"
+        [recordWrapper]="recordWrapper"
+        [commitWrapper]="commitWrapper"
+        [customButtons]="batchButtons"
+        [customCheckboxChange]="onCheckboxChange"
+    >
+        <ng-template #batchButtons>
+            <button nz-button type="button"
+                    [nzType]="selectedCount ? 'primary' : 'default'"
+                    [disabled]="!selectedCount"
+                    (click)="confirmBatch('启用')">批量启用</button>
+            <button nz-button type="button"
+                    style="margin-left: 8px"
+                    [nzType]="selectedCount ? 'primary' : 'default'"
+                    [disabled]="!selectedCount"
+                    (click)="confirmBatch('停用')">批量停用</button>
+        </ng-template>
+    </base-grid>
+</base-card>

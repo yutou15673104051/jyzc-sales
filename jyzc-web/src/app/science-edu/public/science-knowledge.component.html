@@ -1,0 +1,35 @@
+<section class="page">
+    <science-edu-head title="常用知识" backLabel="返回首页" (back)="home()"></science-edu-head>
+    <div class="split">
+        <aside class="tree-pane open">
+            <div class="tree-head">
+                <h2>学习笔记</h2>
+                <span class="cnt">{{notes.length}} 篇</span>
+            </div>
+            <div class="tree">
+                <button type="button" class="tleaf" *ngFor="let note of notes"
+                        [class.on]="note.path === activePath" (click)="open(note)">
+                    {{note.title}}<span class="latin">{{note.folder}}</span>
+                </button>
+            </div>
+            <p class="empty" *ngIf="!notes.length">jyzc-sales 目录里还没有笔记</p>
+        </aside>
+        <section class="detail-pane" *ngIf="title">
+            <div class="sp-head">
+                <h1>{{title}}</h1>
+            </div>
+            <div class="sp-body">
+                <ng-container *ngFor="let block of blocks">
+                    <h3 *ngIf="block.type === 'h'">{{block.text}}</h3>
+                    <p *ngIf="block.type === 'p'">{{block.text}}</p>
+                </ng-container>
+            </div>
+        </section>
+        <section class="detail-pane" *ngIf="!title && !loading">
+            <div class="empty">
+                <h3>选一篇笔记</h3>
+                <p>内容来自 jyzc-sales 目录，改文件后刷新即可。</p>
+            </div>
+        </section>
+    </div>
+</section>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="15" height="16" viewBox="0 0 15 16">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #235;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="矩形_2082" data-name="矩形 2082" class="cls-1" d="M96,107l-1,1-2.321-2.048a4,4,0,1,1,.957-1.3Zm-6-6a2,2,0,1,0,2,2A2,2,0,0,0,90,101Zm0-3a5,5,0,0,0,0,10H81V92H94v8.027A4.979,4.979,0,0,0,90,98Zm-7,0h4V97H83v1Zm9-4H83v1h9V94Z" transform="translate(-81 -92)"/>
+</svg>

@@ -1,0 +1,15 @@
+<span class="bio-dir-img-empty" *ngIf="!hasImages">暂无图片</span>
+<button
+    type="button"
+    class="bio-dir-img-thumb"
+    *ngIf="hasImages"
+    (click)="openPreview($event)"
+>
+    <img [src]="coverUrl" alt=""/>
+    <span class="bio-dir-img-badge">{{ count }}</span>
+</button>
+<ul #gallery class="bio-dir-img-gallery">
+    <li *ngFor="let url of resolvedUrls">
+        <img [src]="url" alt=""/>
+    </li>
+</ul>

@@ -1,0 +1,21 @@
+<svg id="坐标" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .zb-cls-1 {
+        fill: #e95a75;
+      }
+
+      .zb-cls-1, .zb-cls-2 {
+        fill-rule: evenodd;
+      }
+
+      .zb-cls-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <path id="矩形_3031_拷贝_3" data-name="矩形 3031 拷贝 3" class="zb-cls-1" d="M1642,762h14a2,2,0,0,1,2,2v11a2,2,0,0,1-2,2h-14a2,2,0,0,1-2-2V764A2,2,0,0,1,1642,762Zm7,20-2.99-4.986H1652Z" transform="translate(-1639 -762)"/>
+  <path id="矩形_2065" data-name="矩形 2065" class="zb-cls-2" d="M1656,770.5l-3,2.5v-4.99Zm-7-.5h5v1h-5v-1Z" transform="translate(-1639 -762)"/>
+  <path id="矩形_2065_拷贝" data-name="矩形 2065 拷贝" class="zb-cls-2" d="M1648.5,763l2.5,3h-4.99Zm-0.5,3h1v5h-1v-5Z" transform="translate(-1639 -762)"/>
+  <path id="矩形_2065_拷贝_3" data-name="矩形 2065 拷贝 3" class="zb-cls-2" d="M1643.02,774.975l0.36-3.884,3.53,3.528Zm1.77-1.061-0.7-.707,3.53-3.536,0.71,0.708Z" transform="translate(-1639 -762)"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg id="管径" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .gj-cls-1 {
+        fill: #38c058;
+      }
+
+      .gj-cls-1, .gj-cls-3, .gj-cls-4 {
+        fill-rule: evenodd;
+      }
+
+      .gj-cls-2, .gj-cls-4 {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 1px;
+      }
+
+      .gj-cls-3 {
+        fill: #fff;
+      }
+
+      .gj-cls-4 {
+        stroke-dasharray: 2 1;
+      }
+    </style>
+  </defs>
+  <path id="矩形_3031_拷贝_3" data-name="矩形 3031 拷贝 3" class="gj-cls-1" d="M1502,762h14a2,2,0,0,1,2,2v11a2,2,0,0,1-2,2h-14a2,2,0,0,1-2-2V764A2,2,0,0,1,1502,762Zm7,20-2.99-4.986H1512Z" transform="translate(-1499 -762)"/>
+  <circle id="椭圆_2220" data-name="椭圆 2220" class="gj-cls-2" cx="10" cy="8" r="6"/>
+  <path id="多边形_2222" data-name="多边形 2222" class="gj-cls-3" d="M1513.99,770.492l-2.98,2.491V768Z" transform="translate(-1499 -762)"/>
+  <path id="多边形_2222_拷贝" data-name="多边形 2222 拷贝" class="gj-cls-3" d="M1504.01,770.508l2.98,2.507V768Z" transform="translate(-1499 -762)"/>
+  <path id="形状_2221" data-name="形状 2221" class="gj-cls-4" d="M1508,770h2" transform="translate(-1499 -762)"/>
+</svg>

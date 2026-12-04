@@ -1,0 +1,102 @@
+<section class="page" [class.tree-open]="treeOpen">
+    <science-edu-head [title]="title" backLabel="返回首页" (back)="home()">
+        <button type="button" class="k-btn ghost tree-toggle" (click)="treeOpen = true">
+            <span class="se-ico grid"></span>目录
+        </button>
+    </science-edu-head>
+    <div class="split">
+        <aside class="tree-pane" [class.open]="treeOpen">
+            <div class="tree-head">
+                <h2>{{catalogLabel}}</h2>
+                <span class="cnt">{{leafCount(tree)}} {{unitLabel}}</span>
+                <button type="button" class="tree-close" (click)="treeOpen = false" aria-label="关闭分类目录">
+                    <span class="se-ico close"></span>
+                </button>
+            </div>
+            <div class="tree">
+                <ng-container *ngTemplateOutlet="branch; context: {$implicit: tree, path: '', depth: 1}"></ng-container>
+            </div>
+            <p class="empty" *ngIf="!loading && !tree.length">名录里还没有可以展示的内容</p>
+        </aside>
+        <section class="detail-pane" *ngIf="detail">
+            <div class="sp-head">
+                <div class="crumb">
+                    <ng-container *ngFor="let name of crumb()">
+                        <span>{{name}}</span><span class="se-ico chev"></span>
+                    </ng-container>
+                    <span class="here">{{detail.name}}</span>
+                </div>
+                <h1>{{detail.name}}</h1>
+                <div class="latin" *ngIf="detail.latin">{{detail.latin}}</div>
+                <div class="tagrow">
+                    <span class="tg" *ngFor="let tag of detail.tags" [class.warn]="warnTag(tag)">{{tag}}</span>
+                </div>
+            </div>
+            <div class="sp-body">
+                <ng-container *ngFor="let section of detail.sections">
+                    <h3 *ngIf="section.title">{{section.title}}</h3>
+                    <p>{{section.text}}</p>
+                </ng-container>
+            </div>
+            <h3 class="sec-title" *ngIf="images.length">图片 <span>{{images.length}} 张</span></h3>
+            <div class="gallery" *ngIf="images.length">
+                <button type="button" *ngFor="let url of images; let i = index" (click)="openLight(i)" [attr.aria-label]="'查看第 ' + (i + 1) + ' 张图片'">
+                    <img [src]="url" [alt]="detail.name">
+                </button>
+            </div>
+            <div class="videos" *ngIf="videos.length">
+                <div class="vcard" *ngFor="let url of videos">
+                    <div class="vstage" (click)="openVideo(url)">
+                        <video [src]="url" playsinline preload="metadata" muted></video>
+                        <button type="button" class="vplay" [attr.aria-label]="'播放' + detail.name">
+                            <span class="disc"><span class="se-ico play"></span></span>
+                        </button>
+                    </div>
+                    <div class="vmeta">
+                        <h4>{{detail.name}}</h4>
+                        <p>介绍视频</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="detail-pane" *ngIf="!detail && !loading">
+            <div class="empty">
+                <h3>还没有选中内容</h3>
+                <p>从左侧目录里选一条。</p>
+            </div>
+        </section>
+    </div>
+    <div class="tree-mask" [class.show]="treeOpen" (click)="treeOpen = false"></div>
+    <ul #imageGallery class="se-hidden-gallery">
+        <li *ngFor="let url of images">
+            <img [src]="url" [alt]="detail?.name">
+        </li>
+    </ul>
+</section>
+
+<ng-template #videoPreviewTpl>
+    <video
+        *ngIf="previewUrl"
+        [src]="previewUrl"
+        controls
+        autoplay
+        style="width:100%;max-height:70vh;background:#000;display:block"
+    ></video>
+</ng-template>
+
+<ng-template #branch let-nodes let-path="path" let-depth="depth">
+    <div *ngFor="let node of nodes; let i = index">
+        <button type="button" class="trow" *ngIf="node.children?.length"
+                [ngClass]="'l' + depth" [attr.data-open]="isOpen(path + i)" (click)="toggle(path + i)">
+            <span class="se-ico chev arw"></span>
+            <span>{{node.name}}</span>
+            <span class="lv">{{node.level}}</span>
+        </button>
+        <button type="button" class="tleaf" *ngIf="!node.children?.length" [class.on]="node.id === activeId" (click)="select(node)">
+            {{node.name}}<span class="latin">{{node.latin}}</span>
+        </button>
+        <div class="tchildren" *ngIf="node.children?.length" [hidden]="!isOpen(path + i)">
+            <ng-container *ngTemplateOutlet="branch; context: {$implicit: node.children, path: path + i + '-', depth: depth + 1}"></ng-container>
+        </div>
+    </div>
+</ng-template>

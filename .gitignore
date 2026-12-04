@@ -1,0 +1,18 @@
+# 构建产物和依赖
+**/node_modules/
+**/dist/
+**/.angular/
+**/target/
+
+# 日志
+logs/
+*.log
+
+# IDE
+*.iml
+.idea/
+
+# 含数据库密码，公开仓库不提交
+jyzc-backend/src/main/resources/application.yml
+jyzc-backend/src/main/resources/application-dev.yml
+jyzc-backend/src/main/resources/application-prod.yml

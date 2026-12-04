@@ -1,0 +1,20 @@
+<svg id="坡度" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .pd-cls-1 {
+        fill: #29d1eb;
+      }
+
+      .pd-cls-1, .pd-cls-2 {
+        fill-rule: evenodd;
+      }
+
+      .pd-cls-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <path id="矩形_3031_拷贝_3" data-name="矩形 3031 拷贝 3" class="pd-cls-1" d="M1712,762h14a2,2,0,0,1,2,2v11a2,2,0,0,1-2,2h-14a2,2,0,0,1-2-2V764A2,2,0,0,1,1712,762Zm7,20-2.99-4.986H1722Z" transform="translate(-1709 -762)"/>
+  <path id="矩形_2289" data-name="矩形 2289" class="pd-cls-2" d="M1714,768l9,6v1h-9v-7Z" transform="translate(-1709 -762)"/>
+  <path id="矩形_2065_拷贝" data-name="矩形 2065 拷贝" class="pd-cls-2" d="M1717,765h4l-4,4v-4Zm0.77,2.183,0.87-.964,6.55,5.6-0.86.964Z" transform="translate(-1709 -762)"/>
+</svg>

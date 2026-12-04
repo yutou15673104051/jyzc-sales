@@ -1,0 +1,19 @@
+<div class="login-container2" [ngStyle]="{'background-image': 'url(\'assets/bg.png\')'}">
+    <div class="header-box">
+        <div class="title">淇澳岛省级自然保护区一体化管控平台</div>
+        <div class="register-form-container">
+            <div style="padding: 20px;font-weight: bold;font-size: 20px;color: #3A3A3A; text-align: center">建设单位申请</div>
+            <span *ngIf="errorMessage" class="errorMessage">{{errorMessage}}</span>
+            <base-detail [usePopup]="false"
+                         [record]="record"
+                         [schema]="schema"
+                         (formChangeEvent)="errorMessage = null"
+                         [customCommitMethod]="customCommitMethod.bind(this)"
+                         [saveButtonText]="'申请'"
+                         [showSaveMessage]="false"
+                         (commitEvent)="commitEvent($event)"
+            ></base-detail>
+        </div>
+    </div>
+</div>
+

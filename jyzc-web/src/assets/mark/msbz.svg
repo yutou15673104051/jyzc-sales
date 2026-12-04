@@ -1,0 +1,23 @@
+<svg id="埋深" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .ms-cls-1 {
+        fill: #c18517;
+      }
+
+      .ms-cls-1, .ms-cls-2 {
+        fill-rule: evenodd;
+      }
+
+      .ms-cls-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <path id="矩形_3031_拷贝_3" data-name="矩形 3031 拷贝 3" class="ms-cls-1" d="M1572,762h14a2,2,0,0,1,2,2v11a2,2,0,0,1-2,2h-14a2,2,0,0,1-2-2V764A2,2,0,0,1,1572,762Zm7,20-2.99-4.986H1582Z" transform="translate(-1569 -762)"/>
+  <path id="多边形_2224_拷贝" data-name="多边形 2224 拷贝" class="ms-cls-2" d="M1575,764h10v1h-10v-1Zm-3,0h2v2h-2v-2Zm0,3h2v2h-2v-2Zm0,3h2v2h-2v-2Zm0,3h2v2h-2v-2Zm8-6h1v6h-1v-6Zm0.5-2,2.49,3.008h-4.98Zm0,11.006,2.49-3.008h-4.98Z" transform="translate(-1569 -762)"/>
+  <g id="icon_拷贝_19" data-name="icon 拷贝 19">
+    <path id="矩形_3031_拷贝_3-2" data-name="矩形 3031 拷贝 3" class="ms-cls-1" d="M1572,762h14a2,2,0,0,1,2,2v11a2,2,0,0,1-2,2h-14a2,2,0,0,1-2-2V764A2,2,0,0,1,1572,762Zm7,20-2.99-4.986H1582Z" transform="translate(-1569 -762)"/>
+    <path id="多边形_2224_拷贝-2" data-name="多边形 2224 拷贝" class="ms-cls-2" d="M1575,764h10v1h-10v-1Zm-3,0h2v2h-2v-2Zm0,3h2v2h-2v-2Zm0,3h2v2h-2v-2Zm0,3h2v2h-2v-2Zm8-6h1v6h-1v-6Zm0.5-2,2.49,3.008h-4.98Zm0,11.006,2.49-3.008h-4.98Z" transform="translate(-1569 -762)"/>
+  </g>
+</svg>

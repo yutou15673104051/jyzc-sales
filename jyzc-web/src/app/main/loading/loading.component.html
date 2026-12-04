@@ -1,0 +1,8 @@
+<div class="loading-container">
+    <div class="content">
+        <div class="progress-bar-container">
+            <div *ngFor="let block of progressBlocks; let i = index" [ngClass]="{'active': i < currentProgress}" class="progress-block"></div>
+        </div>
+        <div class="tip">加载中...</div>
+    </div>
+</div>

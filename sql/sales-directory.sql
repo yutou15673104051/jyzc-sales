@@ -1,0 +1,97 @@
+-- 销售学习：人员名录、楼盘名录、成交业务。旧动植物表不再使用。
+
+DROP TABLE IF EXISTS bio_animal;
+DROP TABLE IF EXISTS bio_plant;
+
+CREATE TABLE IF NOT EXISTS sales_staff (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    name varchar(50) NULL COMMENT '姓名',
+    mobile varchar(20) NULL COMMENT '手机',
+    job_title varchar(50) NULL COMMENT '岗位',
+    store_name varchar(100) NULL COMMENT '所属门店',
+    work_status varchar(20) NULL COMMENT '在职状态',
+    skills varchar(100) NULL COMMENT '擅长业务',
+    summary text NULL COMMENT '简介',
+    photo varchar(64) NULL COMMENT '照片附件id',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id)
+) COMMENT='销售人员名录';
+
+CREATE TABLE IF NOT EXISTS sales_estate (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    name varchar(100) NULL COMMENT '楼盘名称',
+    district varchar(50) NULL COMMENT '区域',
+    address varchar(200) NULL COMMENT '地址',
+    property_type varchar(30) NULL COMMENT '物业类型',
+    layout varchar(50) NULL COMMENT '户型',
+    area_size varchar(50) NULL COMMENT '建筑面积',
+    list_price varchar(50) NULL COMMENT '挂牌价',
+    biz_mode varchar(20) NULL COMMENT '业务模式',
+    status varchar(20) NULL COMMENT '状态',
+    cover_file varchar(64) NULL COMMENT '封面附件id',
+    summary text NULL COMMENT '简介',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id)
+) COMMENT='楼盘名录';
+
+CREATE TABLE IF NOT EXISTS sales_deal (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    estate_id varchar(32) NULL COMMENT '关联楼盘',
+    estate_name varchar(100) NULL COMMENT '楼盘名称',
+    deal_date varchar(20) NULL COMMENT '成交日期',
+    deal_price varchar(50) NULL COMMENT '成交价',
+    biz_mode varchar(20) NULL COMMENT '业务模式',
+    title varchar(200) NULL COMMENT '标题',
+    content text NULL COMMENT '正文',
+    cover_file varchar(64) NULL COMMENT '封面附件id',
+    status varchar(20) NULL COMMENT '状态',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id)
+) COMMENT='成交业务';
+
+UPDATE rm_menu2
+SET name = '销售学习', last_modify_time = NOW()
+WHERE id = '14d114e5dd6944028ad67298e2ca8bca';
+
+INSERT INTO rm_menu2 (id, name, code, parent_id, parent_path, sort_no, type, properties, create_time, create_user_name)
+SELECT 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501', '成交业务', 'sjhz-cjyw',
+       'fe95c187b9804602bc8e00853e8f0c6c',
+       '186bf246f79b432690a75cf7ab86b818.fe95c187b9804602bc8e00853e8f0c6c',
+       3, 'MENU',
+       '{"active":true,"url":"SALES_DEAL","openType":"IFRAME","urlType":"RELATIVE","usePermission":false}',
+       NOW(), 'yutou'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM rm_menu2 WHERE id = 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501');
+
+INSERT INTO rm_role_menu (role_menu_id, role_id, menu_id)
+SELECT REPLACE(UUID(), '-', ''), role_id, 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501'
+FROM (
+    SELECT DISTINCT role_id
+    FROM rm_role_menu
+    WHERE menu_id = '95f429e1ca714dfd9a7990e3ba0dd4b4'
+) roles
+WHERE NOT EXISTS (
+    SELECT 1 FROM rm_role_menu
+    WHERE menu_id = 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501' AND role_id = roles.role_id
+);

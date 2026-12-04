@@ -1,0 +1,34 @@
+<section class="page" *ngIf="item">
+    <science-edu-head title="成交详情" backLabel="返回列表" (back)="back()"></science-edu-head>
+    <article class="article">
+        <div class="a-cover" *ngIf="cover()"><img [src]="cover()" [alt]="item.title"></div>
+        <div class="a-head">
+            <div class="a-tags">
+                <span class="chip" *ngIf="item.bizMode">{{item.bizMode}}</span>
+            </div>
+            <h1>{{item.title}}</h1>
+            <div class="a-meta">
+                <time *ngIf="item.dealDate">{{dateText(item.dealDate)}}</time>
+                <ng-container *ngIf="item.estateName"><span class="dot"></span><span>{{item.estateName}}</span></ng-container>
+                <ng-container *ngIf="item.dealPrice"><span class="dot"></span><span>{{item.dealPrice}}</span></ng-container>
+            </div>
+        </div>
+        <div class="a-body">
+            <p *ngFor="let paragraph of paragraphs">{{paragraph}}</p>
+        </div>
+        <div class="a-foot">
+            <button type="button" class="k-btn ghost" (click)="back()"><span class="se-ico back"></span>返回列表</button>
+            <button type="button" class="k-btn primary" (click)="exam()">去做几道题 <span class="se-ico arrow"></span></button>
+        </div>
+    </article>
+</section>
+<section class="page" *ngIf="missing">
+    <science-edu-head title="宣传" backLabel="返回列表" (back)="back()"></science-edu-head>
+    <div class="wrap">
+        <div class="empty">
+            <h3>内容已更新或不存在</h3>
+            <p>这条成交业务可能还没发布，去看看其他内容吧。</p>
+            <button type="button" class="k-btn ghost" (click)="back()">返回列表</button>
+        </div>
+    </div>
+</section>
