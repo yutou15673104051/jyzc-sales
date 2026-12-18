@@ -1,6 +1,9 @@
 <section class="page" *ngIf="item">
     <science-edu-head title="成交详情" backLabel="返回列表" (back)="back()"></science-edu-head>
     <article class="article">
+        <div class="a-cover" *ngIf="coverUrl">
+            <img [src]="coverUrl" [alt]="item.estateName || item.title || '封面'" (error)="hideCover()">
+        </div>
         <div class="a-facts">
             <div><span>成交价</span><strong>{{item.dealPrice || '未记录'}}</strong></div>
             <div><span>面积</span><strong>{{item.areaSize || '未记录'}}</strong></div>

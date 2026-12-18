@@ -95,3 +95,72 @@ WHERE NOT EXISTS (
     SELECT 1 FROM rm_role_menu
     WHERE menu_id = 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501' AND role_id = roles.role_id
 );
+
+CREATE TABLE IF NOT EXISTS xhs_note (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    note_id varchar(64) NOT NULL COMMENT '小红书笔记id',
+    title varchar(500) NULL COMMENT '标题',
+    publish_time_text varchar(50) NULL COMMENT '发布时间原文',
+    publish_time datetime NULL COMMENT '发布时间',
+    keyword varchar(100) NULL COMMENT '搜索关键词',
+    publisher_name varchar(100) NULL COMMENT '发帖人名称',
+    publisher_location varchar(50) NULL COMMENT '发布人位置',
+    note_url varchar(800) NULL COMMENT '笔记链接',
+    status varchar(20) NULL DEFAULT '未联系' COMMENT '状态：未联系、联系中、已联系、已加微信、已到访、已成交、已失效',
+    fetch_time datetime NULL COMMENT '抓取时间',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_xhs_note_id (note_id)
+) COMMENT='小红书笔记';
+
+ALTER TABLE xhs_note MODIFY note_url varchar(800) NULL COMMENT '笔记链接';
+SET @xhs_status_exists := (
+    SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'xhs_note' AND COLUMN_NAME = 'status'
+);
+SET @xhs_status_sql := IF(@xhs_status_exists = 0,
+    'ALTER TABLE xhs_note ADD COLUMN status varchar(20) NULL DEFAULT ''未联系'' COMMENT ''状态：未联系、联系中、已联系、已加微信、已到访、已成交、已失效''',
+    'SELECT 1');
+PREPARE xhs_status_stmt FROM @xhs_status_sql;
+EXECUTE xhs_status_stmt;
+DEALLOCATE PREPARE xhs_status_stmt;
+UPDATE xhs_note SET status = '未联系' WHERE status IS NULL OR status = '';
+SET @xhs_publisher_name_exists := (
+    SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'xhs_note' AND COLUMN_NAME = 'publisher_name'
+);
+SET @xhs_publisher_name_sql := IF(@xhs_publisher_name_exists = 0,
+    'ALTER TABLE xhs_note ADD COLUMN publisher_name varchar(100) NULL COMMENT ''发帖人名称'' AFTER keyword',
+    'SELECT 1');
+PREPARE xhs_publisher_name_stmt FROM @xhs_publisher_name_sql;
+EXECUTE xhs_publisher_name_stmt;
+DEALLOCATE PREPARE xhs_publisher_name_stmt;
+
+INSERT INTO rm_menu2 (id, name, code, parent_id, parent_path, sort_no, type, properties, create_time, create_user_name)
+SELECT 'a7c2e91b4d5f4e18b6a0c3d27f8e4412', '小红书笔记', 'sjhz-xhs',
+       'fe95c187b9804602bc8e00853e8f0c6c',
+       '186bf246f79b432690a75cf7ab86b818.fe95c187b9804602bc8e00853e8f0c6c',
+       4, 'MENU',
+       '{"active":true,"url":"XHS_NOTE","openType":"IFRAME","urlType":"RELATIVE","usePermission":false}',
+       NOW(), 'yutou'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM rm_menu2 WHERE id = 'a7c2e91b4d5f4e18b6a0c3d27f8e4412');
+
+INSERT INTO rm_role_menu (role_menu_id, role_id, menu_id)
+SELECT REPLACE(UUID(), '-', ''), role_id, 'a7c2e91b4d5f4e18b6a0c3d27f8e4412'
+FROM (
+    SELECT DISTINCT role_id
+    FROM rm_role_menu
+    WHERE menu_id = 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501'
+) roles
+WHERE NOT EXISTS (
+    SELECT 1 FROM rm_role_menu
+    WHERE menu_id = 'a7c2e91b4d5f4e18b6a0c3d27f8e4412' AND role_id = roles.role_id
+);

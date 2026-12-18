@@ -41,11 +41,17 @@
         </div>
         <div class="card-grid" *ngIf="!loading && filtered.length">
             <button type="button" class="p-card" *ngFor="let item of pageRows" (click)="open(item)">
-                <div class="p-cover fact">
-                    <strong>{{item.dealPrice || '成交'}}</strong>
-                    <em>{{item.areaSize || '面积未记录'}}</em>
+                <div class="p-cover" *ngIf="coverUrl(item); else factCover">
+                    <img [src]="coverUrl(item)" [alt]="item.estateName || item.title || '封面'" (error)="markCoverBroken(item)">
                     <span class="chip" *ngIf="item.bizMode">{{item.bizMode}}</span>
                 </div>
+                <ng-template #factCover>
+                    <div class="p-cover fact">
+                        <strong>{{item.dealPrice || '成交'}}</strong>
+                        <em>{{item.areaSize || '面积未记录'}}</em>
+                        <span class="chip" *ngIf="item.bizMode">{{item.bizMode}}</span>
+                    </div>
+                </ng-template>
                 <div class="p-body">
                     <h3>{{item.estateName || item.title}}</h3>
                     <p>{{summary(item)}}</p>

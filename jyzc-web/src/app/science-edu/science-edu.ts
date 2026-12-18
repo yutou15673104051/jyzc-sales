@@ -13,6 +13,9 @@ export const SCIENCE_EDU_QUESTION_LAZY_KEY = 'SCIENCE_EDU_QUESTION';
 /** 成交业务 */
 export const SALES_DEAL_LAZY_KEY = 'SALES_DEAL';
 
+/** 小红书笔记。菜单 loadChildren 填这个编码 */
+export const XHS_NOTE_LAZY_KEY = 'XHS_NOTE';
+
 export function isScienceEduMenu(menu?: { name?: string; loadChildren?: string }): boolean {
     if (!menu) {
         return false;

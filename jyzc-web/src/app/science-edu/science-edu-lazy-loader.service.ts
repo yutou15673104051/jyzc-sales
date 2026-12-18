@@ -2,7 +2,7 @@ import {Injectable, Type} from '@angular/core';
 import {Observable} from 'rxjs';
 import {Routes} from '@angular/router';
 import {LazyLoaderCacheService} from '@hy/main/core';
-import {SALES_DEAL_LAZY_KEY, SCIENCE_EDU_LAZY_KEY, SCIENCE_EDU_PROMO_LAZY_KEY, SCIENCE_EDU_QUESTION_LAZY_KEY} from './science-edu';
+import {SALES_DEAL_LAZY_KEY, SCIENCE_EDU_LAZY_KEY, SCIENCE_EDU_PROMO_LAZY_KEY, SCIENCE_EDU_QUESTION_LAZY_KEY, XHS_NOTE_LAZY_KEY} from './science-edu';
 
 /**
  * 科普宣传模块懒加载。菜单 loadChildren 填下面三个编码。
@@ -24,6 +24,9 @@ export class ScienceEduLazyLoaderService {
         );
         this.register(SALES_DEAL_LAZY_KEY, () =>
             import('./deal-admin/sales-deal-admin.module').then(m => m.SalesDealAdminModule)
+        );
+        this.register(XHS_NOTE_LAZY_KEY, () =>
+            import('./xhs-note/xhs-note-admin.module').then(m => m.XhsNoteAdminModule)
         );
     }
 

@@ -1,0 +1,220 @@
+{
+  "说明": "整理自 2026-12-10 浏览器开发者工具中「广州卖房」搜索的 Preview 截图，以及同一次搜索的页面卡片。折叠节点只保留能读到的字段，不是完整响应体。未收录 Cookie、会话和请求签名。",
+  "查询": {
+    "接口": "POST https://so.xiaohongshu.com/api/sns/web/v2/search/notes",
+    "响应时间": "2026-12-10T07:12:42Z",
+    "keyword": "广州卖房",
+    "page": 1,
+    "page_size": 20,
+    "sort": "general",
+    "note_type": 0,
+    "search_id": "2h9mk43ua5fukptwumgr6",
+    "session_id": "a8a15ce8-c31b-412c-ad2e-7f8bd5776ede",
+    "message_id": "sending",
+    "geo": "",
+    "ext_flags": [],
+    "image_formats": ["jpg", "webp", "avif"],
+    "filters": [
+      { "tags": ["general"], "type": "sort_type" },
+      { "tags": ["不限"], "type": "filter_note_type" },
+      { "tags": ["不限"], "type": "filter_note_time" },
+      { "tags": ["不限"], "type": "filter_note_range" },
+      { "tags": ["不限"], "type": "filter_pos_distance" }
+    ]
+  },
+  "响应摘要": {
+    "code": 0,
+    "success": true,
+    "msg": "成功",
+    "has_more": true,
+    "本页可见条目数": "截图里能看到 items[0] 到 items[15]，page_size 为 20，后面几条被截断"
+  },
+  "帖子": [
+    {
+      "index": 0,
+      "id": "6b190144000000000f02a7e4",
+      "model_type": "note",
+      "xsec_token": "ABX5Busi7JNE6Kw3H6rzr30cYtQIVI2hAa_is-K9zud7zY=",
+      "note_card": {
+        "type": "normal",
+        "display_title": "房子真实出售 小红书卖房",
+        "user": { "nick_name": "小刘" },
+        "corner_tag_info": [{ "type": "publish_time", "text": "昨天 16:40" }],
+        "cover": { "height": 1920, "width": 1440 },
+        "image_list_scenes": ["WB_DFT", "WB_PRV"],
+        "interact_info": {
+          "liked": false,
+          "liked_count": "1",
+          "collected": false,
+          "collected_count": "0",
+          "comment_count": "0"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "6b17d396000000002a00dbed",
+      "model_type": "note",
+      "xsec_token": "ABX5mwwbCrHvMTCJCup-E-GWsGa5AastkCcMw_A41GMfw=",
+      "note_card": {
+        "type": "normal",
+        "display_title": "如果不是不够住，我真不舍得卖房",
+        "user": { "nick_name": "广州生活观察" },
+        "corner_tag_info": [{ "type": "publish_time", "text": "1天前" }],
+        "cover": { "height": 1448, "width": 1088 },
+        "image_list_scenes": ["WB_DFT", "WB_PRV"],
+        "interact_info": {
+          "liked": false,
+          "liked_count": "1",
+          "collected_count": "0",
+          "comment_count": "0",
+          "shared_count": "1"
+        }
+      },
+      "页面封面大字": "钟村住了9年 舍不得还是得卖了"
+    },
+    {
+      "index": 2,
+      "id": "6b0ea06a000000002803f440",
+      "model_type": "note",
+      "xsec_token": "ABcZ77WIMGnV8qf6R77eSWbp2_jLjPjJH2zqaVKnHcqul=",
+      "字段完整度": "节点折叠，只有 id 和 xsec_token"
+    },
+    {
+      "index": 3,
+      "model_type": "note",
+      "字段完整度": "节点折叠，标题和 id 都没展开"
+    },
+    {
+      "index": 4,
+      "id": "6a85f1c61000000003400d880",
+      "model_type": "note",
+      "字段完整度": "节点折叠。id 从折叠行辨认，位数可能有一位误差"
+    },
+    {
+      "index": 5,
+      "id": "6b062241000000002a03a33",
+      "model_type": "note",
+      "字段完整度": "节点折叠。id 从折叠行辨认，位数可能有一位误差"
+    },
+    {
+      "index": 6,
+      "字段完整度": "节点折叠，没有可读字段"
+    },
+    {
+      "index": 7,
+      "字段完整度": "节点折叠，没有可读字段"
+    },
+    {
+      "index": 8,
+      "model_type": "note",
+      "xsec_token": "AB7xT7GPbuHaAn_7J8c0Lkb4h4Jl3IqkHkBb64G1dzx0I=",
+      "字段完整度": "节点折叠，能看到 model_type 和 xsec_token"
+    },
+    {
+      "index": 9,
+      "note_card": {
+        "user": { "nick_name": "小曼～～" }
+      },
+      "字段完整度": "节点折叠，只能看到昵称"
+    },
+    {
+      "index": 10,
+      "id": "6b06862a0000000002b037132",
+      "字段完整度": "节点折叠。id 从折叠行辨认，位数可能有一位误差"
+    },
+    {
+      "index": 11,
+      "id": "6ae755ba000000000e02c2da",
+      "model_type": "note",
+      "字段完整度": "节点折叠，只有 id 和 model_type"
+    },
+    {
+      "index": 12,
+      "id": "6ae758d200000001202f6d9",
+      "字段完整度": "节点折叠。id 从折叠行辨认，位数可能有一位误差"
+    },
+    {
+      "index": 13,
+      "id": "6b0583a2000000020301119d",
+      "字段完整度": "节点折叠，只有 id"
+    },
+    {
+      "index": 14,
+      "note_card": {
+        "type": "normal",
+        "display_title": "挂牌贝壳没动静，一定要降价吗",
+        "user": { "nick_name": "好烦的" }
+      },
+      "字段完整度": "标题末尾截图里还有一个表情，这里未收录"
+    },
+    {
+      "index": 15,
+      "id": "6ad8d476e000000003300d1bc",
+      "xsec_token": "ABL7tSxpcF3-dVdPAfm2MNW_6bkUZFDbsID_gF1FWRF4Y=",
+      "字段完整度": "节点折叠。id 从折叠行辨认，位数可能有一位误差"
+    }
+  ],
+  "页面上能看到的卡片": [
+    {
+      "位置": "第1行第1张",
+      "标题": "房子真实出售 小红书卖房",
+      "作者": "小刘",
+      "时间": "昨天 16:40",
+      "点赞": "1",
+      "对应帖子index": 0
+    },
+    {
+      "位置": "第1行第2张",
+      "封面大字": "钟村住了9年 舍不得还是得卖了",
+      "标题": "如果不是不够住，我真不舍得卖房",
+      "作者": "广州生活观察",
+      "点赞": "1",
+      "对应帖子index": 1
+    },
+    {
+      "位置": "第1行第3张",
+      "类型": "视频",
+      "封面文字": ["卖房第19天", "19年买的广州小三房亏了75，下跌30%"],
+      "作者": "小城在广州",
+      "时间": "12-07",
+      "点赞": "11"
+    },
+    {
+      "位置": "第1行第4张",
+      "标题": "如何卖掉广州的房子",
+      "时间": "11-29",
+      "点赞": "1",
+      "作者": "截图里作者名被挡住，只能看到约「广州楼市观察记」"
+    },
+    {
+      "位置": "第1行第5张",
+      "标题": "广州（数读退休）一口价280万",
+      "作者": "AA",
+      "时间": "09-19",
+      "点赞": "44",
+      "作者说明": "作者名在截图里被截断，只看到 AA"
+    },
+    {
+      "位置": "第2行第1张",
+      "标题": "广州业主：到底降多少，房子才卖得掉？"
+    },
+    {
+      "位置": "第2行第2张",
+      "类型": "大家在搜",
+      "推荐词": ["广州房子个人出售", "广州二手房", "广州80万内二手房", "广州好房私享"]
+    },
+    {
+      "位置": "第2行第3张",
+      "标题": "有没有星汇园或者隽峰苑的业主卖房啊？咱们跳过"
+    },
+    {
+      "位置": "第2行第4张",
+      "说明": "别墅外观封面，标题被截出画面"
+    },
+    {
+      "位置": "第2行第5张",
+      "说明": "餐厅封面，画面上有英文 The simple warm，标题被截出画面"
+    }
+  ]
+}

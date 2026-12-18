@@ -12,6 +12,7 @@ export class SciencePromoDetailComponent implements OnInit, OnDestroy {
 
     item: SalesDeal;
     paragraphs: string[] = [];
+    coverUrl = '';
     missing = false;
     private sub: Subscription;
 
@@ -25,6 +26,7 @@ export class SciencePromoDetailComponent implements OnInit, OnDestroy {
             const id = params.get('id');
             this.item = null;
             this.paragraphs = [];
+            this.coverUrl = '';
             this.missing = false;
             if (!id) {
                 this.missing = true;
@@ -33,6 +35,7 @@ export class SciencePromoDetailComponent implements OnInit, OnDestroy {
             this.dealService.getPublished(id).subscribe(res => {
                 this.item = res?.message;
                 this.missing = !this.item;
+                this.coverUrl = this.resolveCover(this.item);
                 this.paragraphs = (this.item?.content || '')
                     .split(/\n+/)
                     .map(line => line.trim())
@@ -49,6 +52,18 @@ export class SciencePromoDetailComponent implements OnInit, OnDestroy {
 
     dateText(value?: string): string {
         return (value || '').replace(/-/g, '.');
+    }
+
+    hideCover(): void {
+        this.coverUrl = '';
+    }
+
+    private resolveCover(item?: SalesDeal): string {
+        const id = (item?.coverFile || '').split(',')[0].trim();
+        if (!id || id === 'null' || id === 'undefined') {
+            return '';
+        }
+        return this.dealService.getReadAttachmentUrl(id);
     }
 
     back(): void {

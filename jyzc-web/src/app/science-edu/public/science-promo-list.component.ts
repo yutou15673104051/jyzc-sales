@@ -16,6 +16,7 @@ export class SciencePromoListComponent implements OnInit, OnDestroy {
     loading = false;
     all: SalesDeal[] = [];
     private keywordTimer: ReturnType<typeof setTimeout>;
+    private brokenCovers = new Set<string>();
 
     constructor(private nav: ScienceEduNav,
                 private dealService: SalesDealService) {
@@ -125,6 +126,29 @@ export class SciencePromoListComponent implements OnInit, OnDestroy {
 
     dateText(value?: string): string {
         return (value || '').replace(/-/g, '.');
+    }
+
+    coverUrl(item: SalesDeal): string {
+        const id = this.coverId(item);
+        if (!id || this.brokenCovers.has(id)) {
+            return '';
+        }
+        return this.dealService.getReadAttachmentUrl(id);
+    }
+
+    markCoverBroken(item: SalesDeal): void {
+        const id = this.coverId(item);
+        if (id) {
+            this.brokenCovers.add(id);
+        }
+    }
+
+    private coverId(item: SalesDeal): string {
+        const id = (item?.coverFile || '').split(',')[0].trim();
+        if (!id || id === 'null' || id === 'undefined') {
+            return '';
+        }
+        return id;
     }
 
     private rangeDay(index: number): string {

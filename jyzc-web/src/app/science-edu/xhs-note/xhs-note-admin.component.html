@@ -1,0 +1,37 @@
+<div class="xhs-import">
+    <p class="hint">在小红书把排序选成「最新」、时间选成「一周内」，复制这次搜索的 curl。再粘贴一个关键字：4 个字就请求关键字管理里全部 4 个字的词，3 个字就请求全部 3 个字的词。每个词固定翻 5 页。发布越晚的笔记排在越前面。</p>
+    <textarea nz-input rows="3" [(ngModel)]="curl" placeholder="把 curl 粘贴到这里"></textarea>
+    <div class="actions">
+        <input nz-input class="sample" [(ngModel)]="sampleKeyword" placeholder="粘贴关键字，例如广州卖房">
+        <button nz-button nzType="primary" type="button" [disabled]="importing" (click)="search()">
+            {{ importing ? '正在搜索' : '搜索并保存' }}
+        </button>
+        <span class="result" [class.failed]="failed" *ngIf="message">{{ message }}</span>
+    </div>
+</div>
+
+<div class="grid-box">
+    <base-card cardMargin="5px">
+        <base-grid
+            [name]="'小红书笔记'"
+            [keyField]="'id'"
+            [nameField]="'title'"
+            [usePage]="true"
+            [showAdd]="false"
+            [showModify]="false"
+            [showDelete]="false"
+            [showOperateModify]="false"
+            [showOperateDelete]="false"
+            [showSort]="false"
+            [showExport]="false"
+            [showRefresh]="false"
+            [showToolbar]="false"
+            [columns]="columns"
+            [schema]="schema"
+            [searchForm]="searchForm"
+            [searchFormSchema]="searchFormSchema"
+            [searchFormButton]="searchFormButton"
+            [searchFormCommitWrapper]="wrapSearch"
+        ></base-grid>
+    </base-card>
+</div>
