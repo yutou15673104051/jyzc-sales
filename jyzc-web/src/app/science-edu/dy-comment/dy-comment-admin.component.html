@@ -1,0 +1,87 @@
+<div class="dy-import">
+    <p class="hint">打开一条抖音或快手视频，复制评论列表请求的 curl。抖音地址里要有 /aweme/v1/web/comment/list/，快手地址里要有 /rest/v/photo/comment/list 。保存后点刷新，会按 curl 地址识别平台并分别保存。刷新时抖音只拉监控池里的抖音视频，快手只拉快手视频，只抓一级评论，每个视频最多 20 页。评论时间晚于该视频上次更新时间的才入库。命中不入库规则的也不写入，例如评论内容包含买房。新评论记为未读。选择开启后每 5 分钟自动刷新一次，失败后回到关闭，不再继续请求。</p>
+    <textarea nz-input rows="3" [(ngModel)]="curl" placeholder="把抖音或快手评论接口 curl 粘贴到这里"></textarea>
+    <div class="actions">
+        <button nz-button nzType="default" type="button" [disabled]="saving || refreshing" (click)="save()">
+            {{ saving ? '正在保存' : '保存 curl' }}
+        </button>
+        <button nz-button nzType="primary" type="button" [disabled]="saving || refreshing" (click)="refresh()">
+            {{ refreshing ? '正在刷新' : '刷新最新评论' }}
+        </button>
+        <nz-radio-group class="auto-switch" [(ngModel)]="autoRefreshOn" (ngModelChange)="onAutoRefreshChange()">
+            <label nz-radio [nzValue]="true">开启</label>
+            <label nz-radio [nzValue]="false">关闭</label>
+        </nz-radio-group>
+        <span class="saved" *ngIf="dySaved">已保存抖音{{ dyAwemeId ? '，示例视频 ' + dyAwemeId : '' }}{{ dySaveTimeLabel ? '，' + dySaveTimeLabel : '' }}</span>
+        <span class="saved" *ngIf="ksSaved">已保存快手{{ ksAwemeId ? '，示例视频 ' + ksAwemeId : '' }}{{ ksSaveTimeLabel ? '，' + ksSaveTimeLabel : '' }}</span>
+        <span class="result" [class.failed]="failed" *ngIf="message">{{ message }}</span>
+        <span class="result" *ngIf="lastExecuteLabel">今天已执行{{ todayCount }}次，最后一次执行是{{ lastExecuteLabel }}，累计新增{{ totalInserted }}条评论</span>
+    </div>
+</div>
+
+<div class="refresh-mask" *ngIf="progressVisible || successVisible" (click)="onMaskClick($event)">
+    <div class="refresh-modal" (click)="$event.stopPropagation()">
+        <ng-container *ngIf="!successVisible">
+            <div class="icon-wrap"><div class="spinner"></div></div>
+            <div class="m-title">正在刷新最新评论</div>
+            <div class="m-desc">正在按监控池逐个拉取评论</div>
+            <div class="bar-track">
+                <div class="bar-fill" [class.empty]="refreshPercent <= 0" [style.width.%]="refreshPercent"></div>
+            </div>
+            <div class="bar-info">
+                <span>拉取中… {{ refreshDone }}/{{ refreshTotal }}</span>
+                <span class="bar-percent">{{ refreshPercent }}%</span>
+            </div>
+            <div class="m-actions">
+                <button class="btn btn-ghost" type="button" (click)="cancelRefresh()">取消</button>
+                <button class="btn btn-primary" type="button" (click)="runInBackground()">后台运行</button>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="successVisible">
+            <div class="check">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="m-title">操作完成</div>
+            <div class="m-desc">{{ successMessage }}</div>
+            <div class="m-actions">
+                <button class="btn btn-success" type="button" (click)="closeSuccess()">完成</button>
+            </div>
+        </ng-container>
+    </div>
+</div>
+
+<div class="grid-box">
+    <base-card cardMargin="5px">
+        <base-grid
+            [name]="'评论监控'"
+            [keyField]="'id'"
+            [nameField]="'content'"
+            [usePage]="true"
+            [showAdd]="false"
+            [showModify]="false"
+            [showOperateModify]="false"
+            [showOperateDelete]="false"
+            [showSort]="false"
+            [showExport]="false"
+            [showRefresh]="false"
+            [showToolbar]="true"
+            [columns]="columns"
+            [customButtons]="batchButtons"
+            [customCheckboxChange]="onCheckboxChange"
+            (dataReload)="afterGridReload()"
+            [schema]="schema"
+            [searchForm]="searchForm"
+            [searchFormSchema]="searchFormSchema"
+            [searchFormButton]="searchFormButton"
+            [searchFormCommitWrapper]="wrapSearch"
+        >
+            <ng-template #batchButtons>
+                <button nz-button type="button" [disabled]="!selectedCount" (click)="confirmRead()">批量已读</button>
+                <span class="unread-flag" *ngIf="unreadCount > 0">
+                    <span class="bang">!</span>
+                    还有{{ unreadCount }}条未读
+                </span>
+            </ng-template>
+        </base-grid>
+    </base-card>
+</div>

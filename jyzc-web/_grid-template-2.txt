@@ -1,0 +1,345 @@
+template: "<div class="base-grid-container">
+    <div [style.display]="_showDetailPanel && ! usePopup ? 'none' : 'block'">
+        <div *ngIf="searchFormSchema" class="search-form">
+            <sf
+                #searchFormSf
+                (formChange)="searchFormChange($event)"
+                (formSubmit)="searchFormChange($event, true)"
+                (formReset)="searchFormReset($event)"
+                [formData]="searchFormData"
+                [layout]="searchFormLayout"
+                [mode]="searchFormMode"
+                [compact]="searchFormCompact"
+                [button]="searchFormButton"
+                [schema]="searchFormSchema"></sf>
+        </div>
+        <div *ngIf="showToolbar" class="grid-toolbar">
+            <button (click)="addClick()" *ngIf="showAdd && aclEdit"
+                    [title]="'sys.common.add'|i18n:'\u65B0\u589E'"
+                    type="button"
+                    [nzType]="'primary'" nz-button>
+                <i
+                    nz-icon nzType="plus"
+                    theme="outline"></i>
+
+                <ng-container *ngIf="showToolbarText">
+                    <i18n-text [i18n]="'sys.common.add'" defaultValue="\u65B0\u589E"
+                               [customTextI18n]="addButtonText"></i18n-text>
+                </ng-container>
+            </button>
+            <button (click)="modifyClick(checkData[0], $event)"
+                    *ngIf="showModify && checkData && checkData.length === 1 && (aclEdit || !this.showDetailButton)"
+                    [title]="showDetailButton?('sys.common.modify'|i18n:'\u4FEE\u6539'):('sys.common.view'|i18n:'\u67E5\u770B')"
+                    [nzType]="'primary'"
+                    type="button"
+                    nz-button>
+                <i [nzType]="this.showDetailButton ? 'edit': 'snippets'" nz-icon
+                   theme="outline"></i>
+                <ng-container *ngIf="showToolbarText">
+                    <i18n-text *ngIf="showDetailButton" [i18n]="'sys.common.modify'" defaultValue="\u4FEE\u6539"
+                               [customTextI18n]="modifyButtonText"></i18n-text>
+                    <i18n-text *ngIf="!showDetailButton" [i18n]="'sys.common.view'" defaultValue="\u67E5\u770B"
+                               [customTextI18n]="modifyButtonText"></i18n-text>
+                </ng-container>
+
+            </button>
+            <button (nzOnConfirm)="deleteClick()" *ngIf="showDelete && checkData && checkData.length > 0 && aclDelete"
+                    [nzType]="'primary'"
+                    nz-button
+                    type="button"
+                    nz-popconfirm
+                    [title]="('sys.common.delete'|i18n:'\u5220\u9664')"
+                    [nzCancelText]="nzCancelText"
+                    [nzOkText]="nzOkText"
+                    [nzPopconfirmTitle]="nzPopconfirmTitle">
+                <ng-template #nzPopconfirmTitle>
+                    <i18n-text [i18n]="'sys.common.whether'" defaultValue="\u662F\u5426"></i18n-text>
+                    <i18n-text [i18n]="'sys.common.delete'" defaultValue="\u5220\u9664"
+                               [customTextI18n]="deleteButtonText"></i18n-text>
+                    ?
+                </ng-template>
+                <i nz-icon nzType="delete"
+                   theme="outline"></i>
+
+                <ng-container *ngIf="showToolbarText">
+                    <i18n-text [i18n]="'sys.common.delete'" defaultValue="\u5220\u9664"
+                               [customTextI18n]="deleteButtonText"></i18n-text>
+                </ng-container>
+            </button>
+            <button (click)="loadTipText = baseI18nService.fanyiSync('sys.common.refresh','\u5237\u65B0'); reload(); "
+                    *ngIf="showRefresh"
+                    [title]="('sys.common.refresh'|i18n:'\u5237\u65B0')"
+                    [nzType]="'primary'" nz-button
+                    type="button"><i nz-icon nzType="reload"
+                                     theme="outline"></i>
+
+                <ng-container *ngIf="showToolbarText">
+                    <i18n-text [i18n]="'sys.common.refresh'" defaultValue="\u5237\u65B0"></i18n-text>
+                </ng-container>
+            </button>
+            <button (click)="sortClick()"
+                    *ngIf="showSort && aclEdit"
+                    [nzType]="'primary'"
+                    nz-button
+                    [title]="('sys.common.sort'|i18n:'\u6392\u5E8F')"
+                    type="button"><i nz-icon nzTheme="outline"
+                                     nzType="sort-ascending"></i>
+                <ng-container *ngIf="showToolbarText">
+                    <i18n-text [i18n]="'sys.common.sort'" defaultValue="\u6392\u5E8F"></i18n-text>
+                </ng-container>
+            </button>
+            <button (click)="doExportClick()"
+                    *ngIf="showExport && aclExport"
+                    [nzType]="'primary'"
+                    nz-button
+                    [title]="('sys.common.exportCurrentPageExcel'|i18n:'\u5BFC\u51FA\u5F53\u524D\u9875\u5230Excel')"
+                    type="button"><i nz-icon nzTheme="outline"
+                                     nzType="export"></i>
+                <ng-container *ngIf="showToolbarText">
+                    <i18n-text [i18n]="'sys.common.export'" defaultValue="\u5BFC\u51FAExcel"></i18n-text>
+                </ng-container>
+            </button>
+            <ng-container *ngIf="showTableListChange">
+                <div class="table-list-change">
+                    <a (click)="tableListChange('table')" [class.gray]="showType === 'list'">
+                        <i [nzType]="'base:hy-table'" nz-icon></i>
+                    </a>
+                    <a (click)="tableListChange('list')" [class.gray]="showType === 'table'">
+                        <i [nzType]="'base:hy-lumps'" nz-icon></i>
+                    </a>
+                </div>
+            </ng-container>
+            <ng-container *nzStringTemplateOutlet="customButtons">{{ customButtons }}</ng-container>
+        </div>
+        <div *ngIf="customContent" class="custom-content">
+            <ng-container *nzStringTemplateOutlet="customContent">{{ customContent }}</ng-container>
+        </div>
+        <div *ngIf="showType === 'table' && (! _showDetailPanel || usePopup)" class="grid-table">
+            <st (change)="change($event)"
+                [columns]="columns"
+                [data]="tableDataObservable"
+                [page]="page"
+                [rowClassName]="rowClassName"
+                [scroll]="scroll"
+                [res]="{process: dataProcess}"
+                [bordered]="bordered"
+                [noResult]="noResult"
+                [size]="'small'"
+                [ps]="searchForm?.rows || 10"
+                [pi]="searchForm?.page || 1"
+                [total]="total"
+                [multiSort]="multiSort"
+            >
+                <ng-template let-c st-row="edit-checkbox-title" type="title">
+                    {{ c.title.text }}
+                    <ng-container *ngIf="selectAllConfig && selectAllConfig.property[c.title.text]">
+                        <label
+                            (ngModelChange)="selectAllConfig.ngModelChangeFn.call(null, {selected: $event, fieldName: selectAllConfig.property[c.title.text]})"
+                            [(ngModel)]="selectAllConfig.obj[selectAllConfig.property[c.title.text]]"
+                            nz-checkbox
+                        ></label>
+                    </ng-container>
+                </ng-template>
+                <ng-template let-column="column" let-index="index" let-item st-row="edit-input">
+                    <label>
+                        <input [(ngModel)]="item[column.index]" nzSize="small"
+                               [disabled]=" column.disabled && item['itemDisabled']"
+                               nz-input/>
+                    </label>
+                </ng-template>
+                <ng-template let-column="column" let-index="index" let-item st-row="edit-star">
+                    <nz-rate [ngModel]="item[column.index]" [nzCount]="column['starCount'] || 5" nzDisabled></nz-rate>
+                </ng-template>
+                <ng-template let-column="column" let-index="index" let-item st-row="edit-select">
+                    <nz-select [(ngModel)]="item[column.index]"
+                               nzSize="small"
+                               [style.width]="'100%'">
+                        <nz-option *ngFor=" let option of column['option']" nzLabel="{{option.name}}"
+                                   nzValue="{{option.value}}"></nz-option>
+                    </nz-select>
+                </ng-template>
+                <ng-template let-column="column" let-index="index" let-item st-row="edit-checkbox">
+                    <label (ngModelChange)="checkboxChange({selected: $event , column:column, dataIndex:index})"
+                           [(ngModel)]="item[column.index]"
+                           [disabled]=" column.disabled && item['itemDisabled']"
+                           nz-checkbox></label>
+                </ng-template>
+
+                <ng-template let-column="column" let-index="index" let-item st-row="custom-render">
+                    <ng-container *ngIf="column.customRender">
+                        <ng-container
+                            *ngTemplateOutlet="column.customRender; context: {$implicit: item, column: column, index: index}"></ng-container>
+                    </ng-container>
+
+                    <ng-template *ngIf="!column.customRender">-</ng-template>
+                </ng-template>
+            </st>
+        </div>
+
+        <div *ngIf="showType === 'list' && (! _showDetailPanel || usePopup)" class="grid-list">
+            <div class="list-checkbox" style="margin: 14px 0 0 14px;padding-top: 2px;">
+                <div class="checkbox" style="display: inline-block;margin-bottom: 4px">
+                    <label>
+                        <input [(ngModel)]="selectAll" type="checkbox">
+                        <i18n-text [i18n]="'sys.common.selectAll'" defaultValue="\u5168\u9009"></i18n-text>
+                    </label>
+                </div>
+                <div style="margin-left : 30px;display: inline-block;">
+                    <i18n-text [i18n]="'sys.common.selected'" defaultValue="\u5DF2\u9009"></i18n-text>
+                    \uFF1A<span>{{ checkData.length }}</span>
+                    <i18n-text [i18n]="'sys.common.item'" defaultValue="\u4E2A"></i18n-text>
+                    /
+                    <i18n-text [i18n]="'sys.common.total'" defaultValue="\u5171"></i18n-text>
+                    \uFF1A<span>{{ tableData.length }}</span>
+                    <i18n-text [i18n]="'sys.common.item'" defaultValue="\u4E2A"></i18n-text>
+                </div>
+            </div>
+            <ul [style.height.px]="listUlHeight" class="list-ul">
+                <ng-template [ngForOf]="tableData" let-item ngFor>
+                    <li (click)="clickItem($event,item)"
+                        (dblclick)="dbClickItem($event,item)"
+                        (mouseenter)=" item['hover'] = true;"
+                        (mouseleave)=" item['hover'] = false;"
+                        [class.active]="item.checked" [class.auto-height]="! selectModel && (aclEdit || aclDelete)"
+                        [class.gray]="!item.disabled && (showOperateModify || showOperateDelete)"
+                        [class.selected]="item == lastItem"
+                        [title]="item[nameField]">
+                        <i (click)="checkItem($event,item)" *ngIf="!item.disabled" [class.active]="item.checked"
+                           class="i-select"
+                           nz-icon></i>
+                        <ng-template
+                            [ngTemplateOutletContext]="{ $implicit: item }"
+                            [ngTemplateOutlet]="customListItem ? customListItem : defaultListItem">
+                        </ng-template>
+                        <div (click)="noBubble($event)"
+                             *ngIf="!item.disabled && ! selectModel && ((showOperateModify && aclEdit) || (showOperateDelete && aclDelete))"
+                             class="i-button">
+                            <button (click)="modifyClick(item, $event)"
+                                    *ngIf="item['hover'] && showOperateModify && aclEdit"
+                                    [ngStyle]="{ width: showOperateModify && showOperateDelete ? '53px' : '108px'}"
+                                    nz-button
+                                    nz-tooltip
+                                    [nzTooltipTitle]="nzTooltipTitle">
+                                <i [nzType]="'edit'" nz-icon theme="outline"></i>
+                                <ng-template #nzTooltipTitle>
+                                    <i18n-text [i18n]="'sys.common.modify'" defaultValue="\u4FEE\u6539"></i18n-text>
+                                </ng-template>
+                            </button>
+                            <span
+                                *ngIf="item['hover'] && showOperateModify && showOperateDelete && aclEdit && aclDelete"></span>
+                            <button (nzOnConfirm)="deleteRecord([item])"
+                                    [hidden]="!(item['hover'] && showOperateDelete && aclDelete)"
+                                    [ngStyle]="{ width: showOperateModify&& showOperateDelete ? '53px' : '108px'}"
+                                    nz-button
+
+                                    nz-tooltip
+                                    [nzTooltipTitle]="nzTooltipTitle"
+                                    nz-popconfirm
+                                    [nzCancelText]="nzCancelText"
+                                    [nzOkText]="nzOkText"
+                                    [nzPopconfirmTitle]="nzPopconfirmTitle"
+                            >
+                                <ng-template #nzTooltipTitle>
+                                    <i18n-text [i18n]="'sys.common.delete'" defaultValue="\u5220\u9664"></i18n-text>
+                                </ng-template>
+                                <ng-template #nzPopconfirmTitle>
+                                    <i18n-text [i18n]="'sys.common.whether'" defaultValue="\u662F\u5426"></i18n-text>
+                                    <i18n-text [i18n]="'sys.common.delete'" defaultValue="\u5220\u9664"
+                                               [customTextI18n]="deleteButtonText"></i18n-text>
+                                    ?
+                                </ng-template>
+                                <i nz-icon nzType="delete" theme="outline"></i>
+                            </button>
+                        </div>
+                    </li>
+                </ng-template>
+            </ul>
+
+            <ng-template #defaultListItem let-item>
+                <span class="i-icon"><i
+                    [nzType]="typeIcon && (typeIcon[item[typeFieldName]] || typeIcon['default']) || 'file'" nz-icon
+                    theme="fill"></i></span>
+                <div class="i-text">{{ item[nameField] }}</div>
+            </ng-template>
+        </div>
+
+        <!--<div *ngIf="showType === _showDetailPanel" class="inner-detail">-->
+        <!--<ng-container *ngIf="customDetail; else defaultDetailTemplate">-->
+        <!--<ng-container *nzStringTemplateOutlet="customDetail">{{ customDetail }}</ng-container>-->
+        <!--</ng-container>-->
+        <!--</div>-->
+
+        <div *ngIf="showType === 'custom' && (! _showDetailPanel || usePopup)">
+            <ng-template
+                [ngTemplateOutletContext]="{ $implicit: tableData }"
+                [ngTemplateOutlet]="customContainer ? customContainer : defaultContainer">
+            </ng-template>
+
+            <ng-template #defaultContainer let-item>
+                <span><i nz-icon nzType="dr:base-terminal" theme="fill"></i></span>
+                <div class="i-text">{{ item[nameField] }}</div>
+            </ng-template>
+        </div>
+    </div>
+
+    <ng-template #defaultDetailTemplate>
+        <ng-container *ngIf="! usePopup">
+            <div class="detail-title">{{ name | i18n }}</div>
+        </ng-container>
+        <div [class.scoll2]="! usePopup">
+            <base-detail
+                (eventClose)="detailClose($event)"
+                (eventContinue)="detailContinue($event)"
+                (formChangeEvent)="formChange($event)"
+                [afterInit]="afterDetailInit"
+                [baseParam]="baseParam"
+                [commitWrapper]="commitWrapper"
+                [showSaveAndContinueButton]="showDetailSaveAndContinueButton && detailPanelType === 'add'"
+                [customCommitMethod]="customCommitMethod"
+                [detailPanelType]="detailPanelType"
+                [height]="popupHeight"
+                [name]="name"
+                [recordWrapper]="recordWrapper"
+                [record]="record"
+                [schema]="realSchema"
+                [showButton]="showDetailButton && aclEdit"
+                [usePopup]="usePopup"
+                [width]="popupWidth"
+                [useDrag]="true"
+            >
+            </base-detail>
+        </div>
+    </ng-template>
+
+    <ng-container *ngIf="_showDetailPanel">
+        <ng-container *ngIf="customDetail; else defaultDetailTemplate">
+            <ng-container
+                *ngTemplateOutlet="customDetail; context: customDetailContext">{{ customDetail }}
+            </ng-container>
+        </ng-container>
+    </ng-container>
+
+
+    <base-sort (eventChange)="sortChange($event)"
+               (eventExit)="_showSortPanel = false"
+               *ngIf="_showSortPanel"
+               [data]="tableData"
+               [showField]="sortNameField"
+    ></base-sort>
+
+</div>
+" }]
+        }], ctorParameters: function () { return [{ type: i0.ChangeDetectorRef, decorators: [{
+                    type: Inject,
+                    args: [ChangeDetectorRef]
+                }] }, { type: undefined, decorators: [{
+                    type: Inject,
+                    args: [BASE_MESSAGE_INJECTION_TOKEN]
+                }] }, { type: i1.BaseI18nService }, { type: i2.GlobalStateService }, { type: i2.BaseService }, { type: i0.ElementRef }, { type: i3.ActivatedRoute }]; }, propDecorators: { aclEdit: [{
+                type: Input
+            }], aclDelete: [{
+                type: Input
+            }], aclExport: [{
+                type: Input
+            }], baseParam: [{
+                type:

@@ -1,0 +1,19 @@
+curl --url ^"https://www.kuaishou.com/rest/v/collect/list?__NS_hxfalcon=HUDR_sFnX-DtsGEFXsbDPTHTMP-sk0isgALdS-0UZoaiJoRapYZ4RaSjxsIGdQOCAz4l1qEaCKXZ1Qul4A0B9srS50qlqmo1ekhckPk6DAhrslMP3hB67Z7lgc3p-2cIjWWAFDvw0XE_uw6n9PhYIzhKdDXvJ6UhZjdlT-bUmhQif^$HE_1e0199fcfe7c75c1c9f75457a171db92ce545555555489cdf9ef47dd73ece1bd8b01f754ce036b8f2e036bbd55^&caver=2^" ^
+  -H ^"Accept: application/json^" ^
+  -H ^"Accept-Language: zh-CN,zh;q=0.9^" ^
+  -H ^"Cache-Control: no-cache^" ^
+  -H ^"Connection: keep-alive^" ^
+  -H ^"Content-Type: application/json^" ^
+  -b ^"kpf=PC_WEB; clientid=3; did=web_e9518973a5d3776c4ac7efb44433eb07; kwpsecproductname=kuaishou-vision; didv=1796891611000; userId=5980985516; kuaishou.server.webday7_st=ChprdWFpc2hvdS5zZXJ2ZXIud2ViZGF5Ny5zdBKwAR4aDy60YP7ekTibEYf40ErUCl6Q0A3S2Eu5V9pNlVQsw4TUm7gRO-gHG6YTPDqlcXwnc71J5m8XZl_rxzofUIvUAANNA1Fke-xoJW5GH52vVKvPo9qrn3hIOLS-sv1HGlQdTs5V7Kf49kALznIJdeV_5UhVSHB473QI7dq-Gw0dIOVwfRqdVT93FE0ART_88Dcw-iyy0Rd5PM1rA-sy9lf0i1vItxO2MkhiOysO2n2CGhJ9HT6MbGrfdP_lNnYr-H8iHsEiICdVx9ZHLrT5WSRH7-cj8xsico-e5vwvQKf8fDxYQdSiKAUwAQ; kuaishou.server.webday7_ph=50baf387005e9f82864d4b7a1808e489aabc; kwpsecproductname=kuaishou-vision; kwssectoken=VcCusC6BA9YUoUBYHE5PUbpTHennp6YKevMNt0T4ldrGySn6IpfK1EounHlmHp6nVYuwJ2BqgLipjmT37V3Vdw==; kwscode=4edb255b6a4abf408282d5383588890b8ff5de72e7945d25cee7d313be58bcfe; ktrace-context=1^|MS44Nzg0NzI0NTc4Nzk2ODY5LjI3ODIzNTE3LjE3OTc5MjMyODIzOTIuMjU5MzY3NjQz^|MS44Nzg0NzI0NTc4Nzk2ODY5LjkyNDk3MTc0LjE3OTc5MjMyODIzOTIuMjU5MzY3NjQ0^|0^|webservice-user-growth-node^|webservice^|true^|src-Js; kpn=KUAISHOU_VISION; kwssectoken=61yYRw4sQYndLDD5wCwTgc64b7oCltU0U4esjK5lfdlwyEO1Jfub5yvvDH8r2r8sLUbjWup7anlBhBA91tmjkQ==; kwscode=44f52808927f2e0c07c9b448cd2a6c5a85dbd3211fa1cc694bacb26346fa59af; kwfv1=PnGU+9+Y8008S+nH0U+0mjPf8fP08f+98f+nLlwnrIP9+Sw/ZFGfzY+eGlGf+f+e4SGfbYP0QfGnLFwBLU80mYG9c9w/LAG/Z9+n+0P98j+fPIPAqIP0Q0G9rl+BPl8fHl+9r7we4SG/rhwnHAGAW9+/qAP0q7GArEGAGA8fbS8/z0G/8f+/rU80DFP9+0PnPlPnb0P0rMP0mSwnPl8eWE+W==^" ^
+  -H ^"Origin: https://www.kuaishou.com^" ^
+  -H ^"Pragma: no-cache^" ^
+  -H ^"Referer: https://www.kuaishou.com/profile/3xcdd3kyn38seas?source=NewReco^" ^
+  -H ^"Sec-Fetch-Dest: empty^" ^
+  -H ^"Sec-Fetch-Mode: cors^" ^
+  -H ^"Sec-Fetch-Site: same-origin^" ^
+  -H ^"User-Agent: Mozilla/5.0 ^(Windows NT 10.0; Win64; x64^) AppleWebKit/537.36 ^(KHTML, like Gecko^) Chrome/153.0.0.0 Safari/537.36^" ^
+  -H ^"kww: PnGU+9+Y8008S+nH0U+0mjPf8fP08f+98f+nLlwnrIP9+Sw/ZFGfzY+eGlGf+f+e4SGfbYP0QfGnLFwBLU80mYGAHUG/8D+A4f8ePU+AGhP/rUG0c7P/rlG0PEP0YjP0GU+fbDP/H78e4jwB8SP9rh+/D9GAL98BLEP0rAPnbYGAQf+BGEPePA+Bz080c98BchGfHEPB8SweH98nr7808fGI==^" ^
+  -H ^"sec-ch-ua: ^\^"Google Chrome^\^";v=^\^"153^\^", ^\^"Not_A Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"153^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  --data-raw ^"^{^\^"userId^\^":^\^"3xcdd3kyn38seas^\^",^\^"pcursor^\^":^\^"^\^",^\^"page^\^":^\^"collect^\^"^}^"

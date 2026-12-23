@@ -16,6 +16,15 @@ export const SALES_DEAL_LAZY_KEY = 'SALES_DEAL';
 /** 小红书笔记。菜单 loadChildren 填这个编码 */
 export const XHS_NOTE_LAZY_KEY = 'XHS_NOTE';
 
+/** 抖音视频。菜单 loadChildren 填这个编码 */
+export const DY_VIDEO_LAZY_KEY = 'DY_VIDEO';
+
+/** 监控池管理。菜单 loadChildren 填这个编码 */
+export const DY_MONITOR_LAZY_KEY = 'DY_MONITOR';
+
+/** 评论监控。菜单 loadChildren 填这个编码 */
+export const DY_COMMENT_LAZY_KEY = 'DY_COMMENT';
+
 export function isScienceEduMenu(menu?: { name?: string; loadChildren?: string }): boolean {
     if (!menu) {
         return false;

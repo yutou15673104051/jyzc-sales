@@ -2,7 +2,7 @@ import {Injectable, Type} from '@angular/core';
 import {Observable} from 'rxjs';
 import {Routes} from '@angular/router';
 import {LazyLoaderCacheService} from '@hy/main/core';
-import {SALES_DEAL_LAZY_KEY, SCIENCE_EDU_LAZY_KEY, SCIENCE_EDU_PROMO_LAZY_KEY, SCIENCE_EDU_QUESTION_LAZY_KEY, XHS_NOTE_LAZY_KEY} from './science-edu';
+import {DY_COMMENT_LAZY_KEY, DY_MONITOR_LAZY_KEY, DY_VIDEO_LAZY_KEY, SALES_DEAL_LAZY_KEY, SCIENCE_EDU_LAZY_KEY, SCIENCE_EDU_PROMO_LAZY_KEY, SCIENCE_EDU_QUESTION_LAZY_KEY, XHS_NOTE_LAZY_KEY} from './science-edu';
 
 /**
  * 科普宣传模块懒加载。菜单 loadChildren 填下面三个编码。
@@ -27,6 +27,15 @@ export class ScienceEduLazyLoaderService {
         );
         this.register(XHS_NOTE_LAZY_KEY, () =>
             import('./xhs-note/xhs-note-admin.module').then(m => m.XhsNoteAdminModule)
+        );
+        this.register(DY_VIDEO_LAZY_KEY, () =>
+            import('./dy-video/dy-video-admin.module').then(m => m.DyVideoAdminModule)
+        );
+        this.register(DY_MONITOR_LAZY_KEY, () =>
+            import('./dy-monitor/dy-monitor-admin.module').then(m => m.DyMonitorAdminModule)
+        );
+        this.register(DY_COMMENT_LAZY_KEY, () =>
+            import('./dy-comment/dy-comment-admin.module').then(m => m.DyCommentAdminModule)
         );
     }
 

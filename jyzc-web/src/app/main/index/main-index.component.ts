@@ -2,7 +2,7 @@ import {AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, V
 import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
 import {MainService, ShowMenus, SsoService, TitleService} from '@hy/main/core';
 import {CommonModule, PlatformLocation} from '@angular/common';
-import {filter, interval, Subscription, timer} from "rxjs";
+import {filter, Subscription, timer} from "rxjs";
 import {NzLayoutModule} from "ng-zorro-antd/layout";
 import {MainFirstMenuComponent} from "src/app/main/first-menu";
 import {MainMenuComponent} from "src/app/main/menu";
@@ -54,7 +54,6 @@ export class MainIndexComponent implements OnInit, AfterViewInit, OnDestroy {
 
     showLogo = true;
 
-    interval: Subscription;
     private routeSubscription: Subscription;
     hash = '';
 
@@ -82,22 +81,6 @@ export class MainIndexComponent implements OnInit, AfterViewInit, OnDestroy {
         this.doCheck();
         timer(0).subscribe(value => {
             this.doCheck();
-        });
-
-        this.interval = interval(1000).pipe().subscribe(() => {
-            let time = sessionStorage.getItem('EXPIRE_TIME');
-            if (time) {
-                if (parseInt(time) < new Date().getTime() && document.location.hash.indexOf('popupLogin') === -1) {
-                    if (document.location.hash.startsWith('#/login')) {
-                        return;
-                    }
-                    this.router.navigate(['/', {
-                        outlets: {popup: 'popupLogin'}
-                    }], {
-                        relativeTo: this.activatedRoute
-                    });
-                }
-            }
         });
     }
 
@@ -166,10 +149,6 @@ export class MainIndexComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        if (this.interval) {
-            this.interval.unsubscribe();
-            this.interval = null;
-        }
         if (this.routeSubscription) {
             this.routeSubscription.unsubscribe();
             this.routeSubscription = null;

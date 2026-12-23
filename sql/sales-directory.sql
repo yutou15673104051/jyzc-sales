@@ -164,3 +164,195 @@ WHERE NOT EXISTS (
     SELECT 1 FROM rm_role_menu
     WHERE menu_id = 'a7c2e91b4d5f4e18b6a0c3d27f8e4412' AND role_id = roles.role_id
 );
+
+CREATE TABLE IF NOT EXISTS dy_video (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    video_id varchar(64) NOT NULL COMMENT '抖音视频id',
+    title varchar(500) NULL COMMENT '标题',
+    publish_time_text varchar(50) NULL COMMENT '发布时间原文',
+    publish_time datetime NULL COMMENT '发布时间',
+    keyword varchar(100) NULL COMMENT '搜索关键词',
+    publisher_name varchar(100) NULL COMMENT '发帖人名称',
+    publisher_location varchar(50) NULL COMMENT 'IP属地',
+    video_url varchar(800) NULL COMMENT '视频链接',
+    status varchar(20) NULL DEFAULT '未联系' COMMENT '状态：未联系、联系中、已联系、已加微信、已到访、已成交、已失效',
+    fetch_time datetime NULL COMMENT '抓取时间',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_dy_video_id (video_id)
+) COMMENT='抖音视频';
+
+INSERT INTO rm_menu2 (id, name, code, parent_id, parent_path, sort_no, type, properties, create_time, create_user_name)
+SELECT 'd4e8a17c6b2f4a09e5c3b8d71f0a6634', '抖音视频', 'sjhz-dy',
+       'fe95c187b9804602bc8e00853e8f0c6c',
+       '186bf246f79b432690a75cf7ab86b818.fe95c187b9804602bc8e00853e8f0c6c',
+       5, 'MENU',
+       '{"active":true,"url":"DY_VIDEO","openType":"IFRAME","urlType":"RELATIVE","usePermission":false}',
+       NOW(), 'yutou'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM rm_menu2 WHERE id = 'd4e8a17c6b2f4a09e5c3b8d71f0a6634');
+
+INSERT INTO rm_role_menu (role_menu_id, role_id, menu_id)
+SELECT REPLACE(UUID(), '-', ''), role_id, 'd4e8a17c6b2f4a09e5c3b8d71f0a6634'
+FROM (
+    SELECT DISTINCT role_id
+    FROM rm_role_menu
+    WHERE menu_id = 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501'
+) roles
+WHERE NOT EXISTS (
+    SELECT 1 FROM rm_role_menu
+    WHERE menu_id = 'd4e8a17c6b2f4a09e5c3b8d71f0a6634' AND role_id = roles.role_id
+);
+
+CREATE TABLE IF NOT EXISTS dy_monitor (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    video_id varchar(64) NOT NULL COMMENT '抖音视频id',
+    source_id varchar(32) NULL COMMENT '来源视频主键',
+    title varchar(500) NULL COMMENT '视频标题',
+    video_url varchar(800) NULL COMMENT '视频链接',
+    publisher_name varchar(100) NULL COMMENT '发帖人名称',
+    added_time datetime NULL COMMENT '加入时间',
+    last_refresh_time datetime NULL COMMENT '最近刷新时间',
+    new_comment_count int NULL COMMENT '加入监控池后累计监控到的评论数',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_dy_monitor_video (video_id)
+) COMMENT='抖音监控池';
+
+SET @dy_monitor_new_comment_exists := (
+    SELECT COUNT(*) FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'dy_monitor' AND COLUMN_NAME = 'new_comment_count'
+);
+SET @dy_monitor_new_comment_sql := IF(@dy_monitor_new_comment_exists = 0,
+    'ALTER TABLE dy_monitor ADD COLUMN new_comment_count int NULL COMMENT ''加入监控池后累计监控到的评论数'' AFTER last_refresh_time',
+    'SELECT 1');
+PREPARE dy_monitor_new_comment_stmt FROM @dy_monitor_new_comment_sql;
+EXECUTE dy_monitor_new_comment_stmt;
+DEALLOCATE PREPARE dy_monitor_new_comment_stmt;
+UPDATE dy_monitor m
+LEFT JOIN (
+    SELECT video_id, COUNT(*) AS cnt
+    FROM dy_comment
+    WHERE delete_flag = 'N'
+    GROUP BY video_id
+) c ON c.video_id = m.video_id
+SET m.new_comment_count = IFNULL(c.cnt, 0)
+WHERE m.new_comment_count IS NULL;
+
+CREATE TABLE IF NOT EXISTS dy_comment (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    comment_id varchar(64) NOT NULL COMMENT '抖音评论id',
+    video_id varchar(64) NULL COMMENT '抖音视频id',
+    video_title varchar(500) NULL COMMENT '视频标题',
+    video_url varchar(800) NULL COMMENT '视频链接',
+    content varchar(2000) NULL COMMENT '评论内容',
+    nickname varchar(100) NULL COMMENT '评论人昵称',
+    comment_time datetime NULL COMMENT '评论时间',
+    ip_location varchar(50) NULL COMMENT 'IP属地',
+    status varchar(20) NULL DEFAULT '未读' COMMENT '状态：未读、已读、已联系',
+    fetch_time datetime NULL COMMENT '抓取时间',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_dy_comment_id (comment_id),
+    KEY idx_dy_comment_video (video_id)
+) COMMENT='抖音评论';
+
+CREATE TABLE IF NOT EXISTS dy_comment_config (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    curl_text mediumtext NULL COMMENT '评论接口 curl',
+    aweme_id varchar(64) NULL COMMENT 'curl 里的视频id',
+    save_time datetime NULL COMMENT '保存时间',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id)
+) COMMENT='抖音评论接口配置';
+
+CREATE TABLE IF NOT EXISTS dy_comment_refresh_log (
+    id varchar(32) NOT NULL COMMENT '主键',
+    version int NULL COMMENT '乐观锁',
+    delete_flag char(1) NULL COMMENT '删除标志',
+    delete_time datetime NULL COMMENT '删除时间',
+    tenant_code varchar(50) NULL COMMENT '租户code',
+    execute_time datetime NULL COMMENT '执行时间',
+    day_seq int NULL COMMENT '当天第几次执行',
+    inserted_count int NULL COMMENT '本次新增评论数',
+    success char(1) NULL COMMENT '是否成功',
+    error_message varchar(500) NULL COMMENT '失败原因',
+    create_time datetime NULL COMMENT '创建时间',
+    create_user_name varchar(32) NULL COMMENT '创建用户',
+    last_modify_time datetime NULL COMMENT '最后更新时间',
+    last_modify_user_name varchar(32) NULL COMMENT '最后更新用户',
+    PRIMARY KEY (id),
+    KEY idx_dy_comment_refresh_time (execute_time)
+) COMMENT='抖音评论刷新记录';
+
+INSERT INTO rm_menu2 (id, name, code, parent_id, parent_path, sort_no, type, properties, create_time, create_user_name)
+SELECT 'e5f9b28d7c3a4b10f6d4c9e82a1b7745', '监控池管理', 'sjhz-dypool',
+       'fe95c187b9804602bc8e00853e8f0c6c',
+       '186bf246f79b432690a75cf7ab86b818.fe95c187b9804602bc8e00853e8f0c6c',
+       6, 'MENU',
+       '{"active":true,"url":"DY_MONITOR","openType":"IFRAME","urlType":"RELATIVE","usePermission":false}',
+       NOW(), 'yutou'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM rm_menu2 WHERE id = 'e5f9b28d7c3a4b10f6d4c9e82a1b7745');
+
+INSERT INTO rm_role_menu (role_menu_id, role_id, menu_id)
+SELECT REPLACE(UUID(), '-', ''), role_id, 'e5f9b28d7c3a4b10f6d4c9e82a1b7745'
+FROM (
+    SELECT DISTINCT role_id
+    FROM rm_role_menu
+    WHERE menu_id = 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501'
+) roles
+WHERE NOT EXISTS (
+    SELECT 1 FROM rm_role_menu
+    WHERE menu_id = 'e5f9b28d7c3a4b10f6d4c9e82a1b7745' AND role_id = roles.role_id
+);
+
+INSERT INTO rm_menu2 (id, name, code, parent_id, parent_path, sort_no, type, properties, create_time, create_user_name)
+SELECT 'f6a0c39e8d4b4c21a7e5d0f93b2c8856', '抖音评论监控', 'sjhz-dycmt',
+       'fe95c187b9804602bc8e00853e8f0c6c',
+       '186bf246f79b432690a75cf7ab86b818.fe95c187b9804602bc8e00853e8f0c6c',
+       7, 'MENU',
+       '{"active":true,"url":"DY_COMMENT","openType":"IFRAME","urlType":"RELATIVE","usePermission":false}',
+       NOW(), 'yutou'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM rm_menu2 WHERE id = 'f6a0c39e8d4b4c21a7e5d0f93b2c8856');
+
+INSERT INTO rm_role_menu (role_menu_id, role_id, menu_id)
+SELECT REPLACE(UUID(), '-', ''), role_id, 'f6a0c39e8d4b4c21a7e5d0f93b2c8856'
+FROM (
+    SELECT DISTINCT role_id
+    FROM rm_role_menu
+    WHERE menu_id = 'c3f1a0e24b6d4f0a9c2e7d8b1a6f5501'
+) roles
+WHERE NOT EXISTS (
+    SELECT 1 FROM rm_role_menu
+    WHERE menu_id = 'f6a0c39e8d4b4c21a7e5d0f93b2c8856' AND role_id = roles.role_id
+);

@@ -1,0 +1,51 @@
+<div class="dy-import">
+    <p class="hint">也可以粘贴自己的收藏列表 curl。抖音地址里要有 /aweme/v1/web/aweme/listcollection/，快手地址里要有 /rest/v/collect/list 。会按 curl 地址识别平台，按页把收藏里的视频全部加入监控池，直到接口没有更多，已经在池里的跳过。这段 curl 不会保存。</p>
+    <textarea nz-input rows="3" [(ngModel)]="collectionCurl" placeholder="把收藏列表 curl 粘贴到这里"></textarea>
+    <div class="actions">
+        <button nz-button nzType="primary" type="button" [disabled]="importing" (click)="importCollection()">
+            {{ importing ? '正在导入' : '从收藏导入' }}
+        </button>
+        <span class="result" [class.failed]="importFailed" *ngIf="importMessage">{{ importMessage }}</span>
+    </div>
+    <p class="hint">从已入库的抖音视频里挑选加入。也可以在抖音视频表格里点「加入监控」。移出后不再刷新这条视频，已经入库的评论会从库里删掉。</p>
+    <div class="actions">
+        <input nz-input class="sample" [(ngModel)]="keyword" placeholder="标题或关键词" (keyup.enter)="findVideos()">
+        <button nz-button nzType="default" type="button" [disabled]="finding" (click)="findVideos()">
+            {{ finding ? '正在查找' : '查找视频' }}
+        </button>
+        <span class="result" *ngIf="findMessage">{{ findMessage }}</span>
+    </div>
+    <ul class="candidates" *ngIf="candidates.length">
+        <li *ngFor="let item of candidates">
+            <span class="name">{{ item.title || item.videoId }}</span>
+            <span class="who">{{ item.publisherName }}</span>
+            <button nz-button nzSize="small" nzType="primary" type="button" (click)="addVideo(item)">加入</button>
+        </li>
+    </ul>
+</div>
+
+<div class="grid-box">
+    <base-card cardMargin="5px">
+        <base-grid
+            [name]="'监控池管理'"
+            [keyField]="'id'"
+            [nameField]="'title'"
+            [usePage]="true"
+            [showAdd]="false"
+            [showModify]="false"
+            [showDelete]="false"
+            [showOperateModify]="false"
+            [showOperateDelete]="false"
+            [showSort]="false"
+            [showExport]="false"
+            [showRefresh]="false"
+            [showToolbar]="false"
+            [columns]="columns"
+            [schema]="schema"
+            [searchForm]="searchForm"
+            [searchFormSchema]="searchFormSchema"
+            [searchFormButton]="searchFormButton"
+            [searchFormCommitWrapper]="wrapSearch"
+        ></base-grid>
+    </base-card>
+</div>

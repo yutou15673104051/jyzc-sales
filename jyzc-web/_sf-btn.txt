@@ -1,0 +1,156 @@
+template: "<ng-template #con>
+  <ng-content></ng-content>
+</ng-template>
+<ng-template #btnTpl>
+  <ng-container *ngIf="button !== 'none'; else con">
+    <nz-form-item
+      *ngIf="_btn && _btn.render"
+      [ngClass]="_btn.render!.class!"
+      class="sf-btns"
+      [fixed-label]="_btn.render!.spanLabelFixed!"
+    >
+      <div
+        nz-col
+        class="ant-form-item-control"
+        [nzSpan]="btnGrid.span"
+        [nzOffset]="btnGrid.offset"
+        [nzXs]="btnGrid.xs"
+        [nzSm]="btnGrid.sm"
+        [nzMd]="btnGrid.md"
+        [nzLg]="btnGrid.lg"
+        [nzXl]="btnGrid.xl"
+        [nzXXl]="btnGrid.xxl"
+      >
+        <div class="ant-form-item-control-input">
+          <div class="ant-form-item-control-input-content">
+            <ng-container *ngIf="button; else con">
+              <button
+                type="submit"
+                nz-button
+                data-type="submit"
+                [nzType]="_btn.submit_type!"
+                [nzSize]="_btn.render!.size!"
+                [nzLoading]="loading"
+                [disabled]="liveValidate && !valid"
+              >
+                <i
+                  *ngIf="_btn.submit_icon"
+                  nz-icon
+                  [nzType]="_btn.submit_icon.type!"
+                  [nzTheme]="_btn.submit_icon.theme!"
+                  [nzTwotoneColor]="_btn.submit_icon.twoToneColor!"
+                  [nzIconfont]="_btn.submit_icon.iconfont!"
+                ></i>
+                {{ _btn.submit }}
+              </button>
+              <button
+                *ngIf="_btn.reset"
+                type="button"
+                nz-button
+                data-type="reset"
+                [nzType]="_btn.reset_type!"
+                [nzSize]="_btn.render!.size!"
+                [disabled]="loading"
+                (click)="reset(true)"
+              >
+                <i
+                  *ngIf="_btn.reset_icon"
+                  nz-icon
+                  [nzType]="_btn.reset_icon.type!"
+                  [nzTheme]="_btn.reset_icon.theme!"
+                  [nzTwotoneColor]="_btn.reset_icon.twoToneColor!"
+                  [nzIconfont]="_btn.reset_icon.iconfont!"
+                ></i>
+                {{ _btn.reset }}
+              </button>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </nz-form-item>
+  </ng-container>
+</ng-template>
+<form nz-form [nzLayout]="layout" (submit)="onSubmit($event)" [attr.autocomplete]="autocomplete">
+  <sf-item *ngIf="rootProperty" [formProperty]="rootProperty" [footer]="btnTpl"></sf-item>
+</form>
+" }]
+        }], ctorParameters: function () { return [{ type: FormPropertyFactory }, { type: TerminatorService }, { type: i3.DomSanitizer }, { type: i0.ChangeDetectorRef }, { type: i4.DelonLocaleService }, { type: i5.ACLService, decorators: [{
+                    type: Optional
+                }] }, { type: undefined, decorators: [{
+                    type: Optional
+                }, {
+                    type: Inject,
+                    args: [ALAIN_I18N_TOKEN]
+                }] }, { type: i6.AlainConfigService }, { type: i7.Platform }]; }, propDecorators: { layout: [{
+                type: Input
+            }], schema: [{
+                type: Input
+            }], ui: [{
+                type: Input
+            }], formData: [{
+                type: Input
+            }], button: [{
+                type: Input
+            }], liveValidate: [{
+                type: Input
+            }], autocomplete: [{
+                type: Input
+            }], firstVisual: [{
+                type: Input
+            }], onlyVisual: [{
+                type: Input
+            }], compact: [{
+                type: Input
+            }], mode: [{
+                type: Input
+            }], loading: [{
+                type: Input
+            }], disabled: [{
+                type: Input
+            }], noColon: [{
+                type: Input
+            }], cleanValue: [{
+                type: Input
+            }], delay: [{
+                type: Input
+            }], formValueChange: [{
+                type: Output
+            }], formChange: [{
+                type: Output
+            }], formSubmit: [{
+                type: Output
+            }], formReset: [{
+                type: Output
+            }], formError: [{
+                type: Output
+            }] } });
+
+class SFItemWrapComponent {
+    constructor(statusSrv) {
+        this.statusSrv = statusSrv;
+        this._showTitle = false;
+        this.title = null;
+    }
+    set showTitle(val) {
+        this._showTitle = !!val;
+    }
+    get t() {
+        return this.title === null ? this.schema.title : this.title;
+    }
+    get oh() {
+        return this.ui.optionalHelp;
+    }
+    ngOnChanges() {
+        const hasError = !!this.error;
+        this.statusSrv.formStatusChanges.next({ status: hasError ? 'error' : '', hasFeedback: hasError });
+    }
+}
+SFItemWrapComponent.ɵfac = i0.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "14.2.12", ngImport: i0, type: SFItemWrapComponent, deps: [{ token: i1$1.NzFormStatusService }], target: i0.ɵɵFactoryTarget.Component });
+SFItemWrapComponent.ɵcmp = i0.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "14.2.12", type: SFItemWrapComponent, selector: "sf-item-wrap", inputs: { id: "id", schema: "schema", ui: "ui", showError: "showError", error: "error", showTitle: "showTitle", title: "title" }, usesOnChanges: true, ngImport: i0, template: "<nz-form-item
+  [style.width.px]="ui.width"
+  [class.ant-form-item-has-error]="showError"
+  [class.ant-form-item-with-help]="showError"
+  [class.ant-form-item-has-success]="ui.feedback === 'success'"
+  [class.ant-form-item-has-warning]="ui.feedback === 'warning'"
+  [class.ant-form-item-has-error]="ui.feedback === 'error'"
+  [class.ant-form-item-is-validating]="ui.feedback === 'validating'\

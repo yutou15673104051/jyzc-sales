@@ -1,0 +1,45 @@
+<div class="dy-import">
+    <p class="hint">在抖音网页搜索后，复制这次综合搜索请求的 curl。再粘贴一个关键字：4 个字就请求关键字管理里全部 4 个字的词，3 个字就请求全部 3 个字的词。每个词固定翻 5 页。发布越晚的视频排在越前面。</p>
+    <textarea nz-input rows="3" [(ngModel)]="curl" placeholder="把 curl 粘贴到这里"></textarea>
+    <div class="actions">
+        <input nz-input class="sample" [(ngModel)]="sampleKeyword" placeholder="粘贴关键字，例如全款买房">
+        <button nz-button nzType="primary" type="button" [disabled]="importing" (click)="search()">
+            {{ importing ? '正在搜索' : '搜索并保存' }}
+        </button>
+        <span class="result" [class.failed]="failed" *ngIf="message">{{ message }}</span>
+    </div>
+</div>
+
+<div class="grid-box">
+    <base-card cardMargin="5px">
+        <base-grid
+            [name]="'抖音视频'"
+            [keyField]="'id'"
+            [nameField]="'title'"
+            [usePage]="true"
+            [showAdd]="false"
+            [showModify]="false"
+            [showDelete]="false"
+            [showOperateModify]="false"
+            [showOperateDelete]="false"
+            [showSort]="false"
+            [showExport]="false"
+            [showRefresh]="false"
+            [showToolbar]="true"
+            [columns]="columns"
+            [customButtons]="batchButtons"
+            [customCheckboxChange]="onCheckboxChange"
+            (dataReload)="afterGridReload()"
+            [schema]="schema"
+            [searchForm]="searchForm"
+            [searchFormSchema]="searchFormSchema"
+            [searchFormButton]="searchFormButton"
+            [searchFormCommitWrapper]="wrapSearch"
+        >
+            <ng-template #batchButtons>
+                <button nz-button type="button" [disabled]="!selectedCount || batching" (click)="batchWatch()">批量监控</button>
+                <button nz-button nzDanger type="button" [disabled]="!selectedCount || batching" (click)="confirmBatchRemove()">批量移除</button>
+            </ng-template>
+        </base-grid>
+    </base-card>
+</div>

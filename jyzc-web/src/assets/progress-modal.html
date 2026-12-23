@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>进度条弹框样式</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef2f7 0%, #e3ecf5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 40px 20px;
+  }
+
+  /* ===== 触发按钮 ===== */
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .trigger {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #3b4252;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: all .2s;
+  }
+  .trigger:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+  .trigger.primary { background: linear-gradient(135deg, #5b8def, #7c5cfc); color: #fff; }
+
+  /* ===== 遮罩层 ===== */
+  .mask {
+    position: fixed; inset: 0;
+    background: rgba(20, 24, 35, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+    z-index: 100;
+  }
+  .mask.show { opacity: 1; visibility: visible; }
+
+  /* ===== 弹框基础 ===== */
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px 30px;
+    width: 360px;
+    max-width: 90vw;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    transform: scale(.85) translateY(20px);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .mask.show .modal { transform: scale(1) translateY(0); }
+
+  /* ===== 风格1：渐变流光 ===== */
+  .m-title { font-size: 17px; font-weight: 700; color: #1f2430; text-align: center; }
+  .m-desc { font-size: 13px; color: #8a92a6; text-align: center; margin-top: 8px; line-height: 1.6; }
+  .icon-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
+  .spinner {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 4px solid #eef1f6;
+    border-top-color: #5b8def;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .bar-track {
+    height: 10px; background: #eef1f6; border-radius: 10px;
+    overflow: hidden; margin: 22px 0 12px; position: relative;
+  }
+  .bar-fill {
+    height: 100%; width: 0%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #5b8def, #7c5cfc, #5b8def);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+    transition: width .3s ease;
+    position: relative;
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .bar-fill::after {
+    content: ''; position: absolute; right: 0; top: 0; height: 100%; width: 30px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.6));
+    border-radius: 10px;
+  }
+  .bar-info { display: flex; justify-content: space-between; font-size: 12px; color: #8a92a6; }
+  .bar-percent { font-weight: 700; color: #5b8def; font-size: 13px; }
+
+  /* ===== 风格2：环形进度 ===== */
+  .ring-wrap { position: relative; width: 130px; height: 130px; margin: 6px auto 20px; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: #eef1f6; stroke-width: 10; }
+  .ring-fill {
+    fill: none; stroke: url(#ringGrad); stroke-width: 10; stroke-linecap: round;
+    stroke-dasharray: 339.29; stroke-dashoffset: 339.29;
+    transition: stroke-dashoffset .4s ease;
+  }
+  .ring-text {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .ring-num { font-size: 30px; font-weight: 800; color: #1f2430; }
+  .ring-num span { font-size: 14px; color: #8a92a6; font-weight: 600; }
+  .ring-label { font-size: 12px; color: #8a92a6; margin-top: 2px; }
+
+  /* ===== 风格3：分步进度 ===== */
+  .steps { display: flex; justify-content: space-between; margin: 24px 0 8px; position: relative; }
+  .steps::before {
+    content: ''; position: absolute; top: 14px; left: 14px; right: 14px; height: 2px;
+    background: #eef1f6; z-index: 0;
+  }
+  .step-line-fill {
+    position: absolute; top: 14px; left: 14px; height: 2px; width: 0;
+    background: linear-gradient(90deg, #22c55e, #16a34a); z-index: 1; transition: width .4s;
+  }
+  .step { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .step-dot {
+    width: 30px; height: 30px; border-radius: 50%; background: #eef1f6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #a0a7b8; font-weight: 700; transition: all .3s;
+  }
+  .step.done .step-dot { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
+  .step.active .step-dot { background: #fff; border: 2px solid #22c55e; color: #22c55e; }
+  .step-txt { font-size: 11px; color: #a0a7b8; }
+  .step.done .step-txt, .step.active .step-txt { color: #1f2430; font-weight: 600; }
+
+  /* ===== 底部按钮 ===== */
+  .m-actions { display: flex; gap: 10px; margin-top: 24px; }
+  .btn {
+    flex: 1; padding: 10px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s;
+  }
+  .btn-ghost { background: #f2f4f8; color: #6b7280; }
+  .btn-ghost:hover { background: #e6e9ef; }
+  .btn-primary { background: linear-gradient(135deg, #5b8def, #7c5cfc); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-success { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
+
+  /* 完成态打勾动画 */
+  .check {
+    width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(34,197,94,.4);
+    animation: pop .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop { 0%{transform:scale(0)} 100%{transform:scale(1)} }
+  .check svg { width: 28px; height: 28px; stroke: #fff; stroke-width: 3; fill: none;
+    stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .4s .2s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .hint { font-size: 12px; color: #a0a7b8; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+  <div class="btns">
+    <button class="trigger primary" onclick="openModal('line')">线性流光进度</button>
+    <button class="trigger" onclick="openModal('ring')">环形进度</button>
+    <button class="trigger" onclick="openModal('step')">分步进度</button>
+  </div>
+  <p class="hint">点击上方按钮预览不同风格的进度条弹框</p>
+
+  <!-- 通用弹框 -->
+  <div class="mask" id="mask">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+<script>
+const mask = document.getElementById('mask');
+const box = document.getElementById('modalBox');
+let timer = null;
+
+// 三种风格的弹框内容
+const templates = {
+  line: `
+    <div class="icon-wrap"><div class="spinner"></div></div>
+    <div class="m-title">正在上传文件</div>
+    <div class="m-desc">请稍候，正在安全上传中…</div>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    <div class="bar-info"><span id="barStatus">上传中…</span><span class="bar-percent" id="barPercent">0%</span></div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="closeModal()">后台运行</button>
+    </div>
+  `,
+  ring: `
+    <div class="ring-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5b8def"/>
+            <stop offset="100%" stop-color="#7c5cfc"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="65" cy="65" r="54"/>
+        <circle class="ring-fill" id="ringFill" cx="65" cy="65" r="54"/>
+      </svg>
+      <div class="ring-text">
+        <div class="ring-num"><span id="ringNum">0</span><span>%</span></div>
+        <div class="ring-label">加载中</div>
+      </div>
+    </div>
+    <div class="m-title">正在处理</div>
+    <div class="m-desc">正在为你准备内容，请耐心等待…</div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+    </div>
+  `,
+  step: `
+    <div class="m-title">安装进行中</div>
+    <div class="m-desc">正在完成最后的配置步骤</div>
+    <div class="steps">
+      <div class="step-line-fill" id="stepLine"></div>
+      <div class="step done"><div class="step-dot">✓</div><div class="step-txt">下载</div></div>
+      <div class="step done"><div class="step-dot">✓</div><div class="step-txt">解压</div></div>
+      <div class="step active"><div class="step-dot">3</div><div class="step-txt">安装</div></div>
+      <div class="step"><div class="step-dot">4</div><div class="step-txt">完成</div></div>
+    </div>
+    <div class="bar-info" style="margin-top:14px"><span id="stepStatus">正在安装组件…</span><span class="bar-percent" id="stepPercent">0%</span></div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="closeModal()">最小化</button>
+    </div>
+  `
+};
+
+function openModal(type){
+  box.innerHTML = templates[type];
+  mask.classList.add('show');
+  startProgress(type);
+}
+
+function closeModal(){
+  mask.classList.remove('show');
+  if(timer){ clearInterval(timer); timer = null; }
+}
+
+function startProgress(type){
+  if(timer) clearInterval(timer);
+  let p = 0;
+  timer = setInterval(() => {
+    p += Math.random() * 8 + 3;
+    if(p >= 100){ p = 100; update(type, 100); clearInterval(timer); timer=null; setTimeout(()=>showDone(type), 400); return; }
+    update(type, p);
+  }, 300);
+}
+
+function update(type, p){
+  if(type==='line'){
+    document.getElementById('barFill').style.width = p+'%';
+    document.getElementById('barPercent').textContent = Math.floor(p)+'%';
+  } else if(type==='ring'){
+    const c = 339.29;
+    document.getElementById('ringFill').style.strokeDashoffset = c - c*p/100;
+    document.getElementById('ringNum').textContent = Math.floor(p);
+  } else if(type==='step'){
+    document.getElementById('stepPercent').textContent = Math.floor(p)+'%';
+  }
+}
+
+// 完成态
+function showDone(type){
+  box.innerHTML = `
+    <div class="check">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <div class="m-title">操作完成</div>
+    <div class="m-desc">所有任务已成功处理完毕</div>
+    <div class="m-actions">
+      <button class="btn btn-primary btn-success" onclick="closeModal()">完成</button>
+    </div>
+  `;
+}
+
+// 点击遮罩关闭
+mask.addEventListener('click', e => { if(e.target===mask) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
